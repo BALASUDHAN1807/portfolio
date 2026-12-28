@@ -415,7 +415,7 @@ export async function start(canvas, { calm }) {
   // a slow device gets a lighter picture
   let late = 0, count = 0, level = 0;
   const pace = d => {
-    if (document.hidden || born < 1 || level > 2) return;
+    if (document.hidden || !document.hasFocus() || born < 1 || level > 2) return; // browsers slow down pages nobody is using
     count++; if (d > .03) late++;
     if (count < 60) return;
     if (late > 30) {
