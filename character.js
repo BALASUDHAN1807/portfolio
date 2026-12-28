@@ -260,7 +260,7 @@ function makeLens(gl, samples) {
 export async function start(canvas, { calm }) {
   const phone = innerWidth < 700;
   const gl = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  const sharp = cap => Math.min(devicePixelRatio, cap, Math.sqrt(2.6e6 / (innerWidth * innerHeight))); // never more than 2.6 million dots
+  const sharp = cap => Math.min(devicePixelRatio, cap, Math.sqrt(1.5e6 / (innerWidth * innerHeight))); // never more than 1.5 million dots
   let cap = phone ? 1.4 : 1.6;
   gl.toneMapping = T.ACESFilmicToneMapping;
   gl.shadowMap.enabled = !phone; gl.shadowMap.type = T.PCFSoftShadowMap;
