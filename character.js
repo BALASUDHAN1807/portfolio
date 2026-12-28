@@ -308,7 +308,7 @@ export async function start(canvas, { calm }) {
   const me = portrait(), reel = me.reel;
   const [shapes, land] = await Promise.all([sculpt(), outline(), reel.load("me-home")]);
   await reel.decode(130);
-  const later = Promise.all([reel.load("me-work"), reel.load("me-close")]).then(() => Promise.all([14, 15, 16, 17, 18, 104, 105, 106, 107].map(reel.decode))).catch(() => {}); // the rest comes while the first screen is being looked at
+  const later = reel.load("me-work").then(() => reel.load("me-close")).then(() => Promise.all([14, 15, 16, 17, 18, 104, 105, 106, 107].map(reel.decode))).catch(() => {}); // the rest comes while the first screen is being looked at
   const scene = new T.Scene(), body = new T.Group(), head = new T.Group(), cam = new T.PerspectiveCamera(FOV, 1, .03, 40);
   scene.environment = studio(gl);
   scene.add(body, me.m); body.add(head); head.position.set(...HEAD); head.rotation.order = "YXZ";
@@ -373,7 +373,7 @@ export async function start(canvas, { calm }) {
     out.copy(cam.position).addScaledVector(dir, distance / dir.dot(tmp));
   };
 
-  let time = 0, p = where(), born = 0, shown = 0, seen = false, az_ = 0, act = 0, played = 0, film_ = 130, sx = 0, sy = 0, yaw = 0, pitch = 0, blink = 0, scene_ = Math.round(p), dive = 0, diveTo = 0, wake = false, passed = 0;
+  let time = 0, p = where(), born = 0, shown = 0, seen = false, az_ = 0, act = 0, played = 0, film_ = 130, arrived = 1, sx = 0, sy = 0, yaw = 0, pitch = 0, blink = 0, scene_ = Math.round(p), dive = 0, diveTo = 0, wake = false, passed = 0;
   function frame(d) {
     if (!calm) time += d;
     U.t.value = time;
@@ -420,6 +420,8 @@ export async function start(canvas, { calm }) {
     else if (part === 1) goal = scrollY < dial.offsetTop ? mix(104, 142, clamp((scrollY - about.offsetTop + H * .25) / (dial.offsetTop - about.offsetTop + H * .25))) : mix(142, W < 700 ? 178 : 238, stay);
     else goal = calm ? 52 : Math.min(52, 14 + Math.max(0, played - .35) * 20);
     film_ = calm || part !== 1 || Math.abs(goal - film_) > 60 ? goal : film_ + (goal - film_) * (1 - Math.exp(-d * 9));
+    arrived += ((reel.has(Math.round(film_)) ? 1 : 0) - arrived) * (calm ? 1 : 1 - Math.exp(-d * 4)); // slow connection: the character stands in until the frames are here
+    if (arrived < .99) U.me.value *= arrived;
     me.m.visible = reel.show(film_) && U.me.value > 0;
     // a hole that follows the pointer: the character looks out of it
     burst *= Math.exp(-d * 1.5); near_ += ((over && moved && real > .9 ? 1 : 0) - near_) * k;

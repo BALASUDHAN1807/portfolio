@@ -29,7 +29,7 @@ export function film(EYES) {
     s.t.image = ready.get(i); s.t.needsUpdate = true; s.frame = i; s.at.set(...place.get(i)); return true;
   };
   return {
-    u, load, decode,
+    u, load, decode, has: i => blobs.has(i),
     warm(i) { for (let n = 0; n < 5; n++) decode(i + n); }, // the first frames of the next scene
     show(f) { // f can lie between two frames
       const a = Math.floor(f), way = f >= last ? 1 : -1; last = f;
