@@ -1,4 +1,4 @@
-/* Boss theme: black, one crimson, white. Anton shouts, Barlow talks. */
+/* Theme: black, one crimson, white. Anton shouts, Barlow talks. */
 @font-face{font-family:Anton;src:url(assets/fonts/anton.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Barlow;src:url(assets/fonts/barlow-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Barlow;src:url(assets/fonts/barlow-600.woff2) format("woff2");font-weight:600;font-display:swap}
@@ -116,7 +116,7 @@ details h3{font-size:23px;margin-top:20px}
 .work details p{margin-top:4px;font-size:18px}
 .work details .tools,.tools{font-size:16px;margin-top:18px}
 
-/* ---------- more work: covers the character */
+/* ---------- more work: covers the portrait */
 #more{background:var(--bg);padding:0 var(--side) 12vh;position:relative}
 #more h2{font-size:clamp(64px,13vw,210px);line-height:.9;color:var(--hot);padding-top:14vh}
 /* the door, and the room of screens behind it */

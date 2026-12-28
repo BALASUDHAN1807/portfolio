@@ -2,11 +2,12 @@
 // Frames stay compressed until they are needed. A frame is only shown once it is decoded, so nothing ever flashes.
 import * as T from "./vendor/three.module.min.js";
 
-const KEEP = 40, STARTS = [14, 104, 130], SIZE = [960, 720];
+const KEEP = innerWidth < 700 ? 34 : 60;
 export function film(EYES) {
+  let pinned = [];
   const blobs = new Map(), place = new Map(), ready = new Map(), busy = new Set();
   const load = async name => {
-    const [index, data] = await Promise.all([fetch(new URL("assets/me.json", import.meta.url)).then(r => r.json()), fetch(new URL(`assets/${name}.bin`, import.meta.url)).then(r => r.ok ? r.arrayBuffer() : Promise.reject(`${name}: ${r.status}`))]);
+    const [index, data] = await Promise.all([fetch(new URL("assets/film.json", import.meta.url)).then(r => r.json()), fetch(new URL(`assets/${name}.bin`, import.meta.url)).then(r => r.ok ? r.arrayBuffer() : Promise.reject(`${name}: ${r.status}`))]);
     let at = 0;
     for (const [i, size, x, y, scale] of index[name]) { blobs.set(i, new Blob([new Uint8Array(data, at, size)], { type: "image/webp" })); place.set(i, [x, y, scale / 1e6]); at += size; }
   };
@@ -30,7 +31,7 @@ export function film(EYES) {
   };
   return {
     u, load, decode, has: i => blobs.has(i),
-    warm(i) { for (let n = 0; n < 5; n++) decode(i + n); }, // the first frames of the next scene
+    pin(list) { pinned = list; return Promise.all(list.flatMap(s => [s, s + 1, s + 2]).map(decode)); }, // the first frames of every scene stay ready
     show(f) { // f can lie between two frames
       const a = Math.floor(f), way = f >= last ? 1 : -1; last = f;
       for (const n of [0, 1, 2, 3, 4, 5, 6, -1, -2]) decode(a + n * way);
@@ -38,14 +39,21 @@ export function film(EYES) {
       if (A || B) { const odd = B ? (A ? rest : 1) : 0; u.blend.value = a & 1 ? 1 - odd : odd; }
       if (ready.size > KEEP) for (const [i, bitmap] of ready) {
         if (ready.size <= KEEP) break;
-        if (Math.abs(i - f) > 9 && !STARTS.some(s => i >= s && i < s + 5) && slots[0].frame !== i && slots[1].frame !== i) { bitmap.close(); ready.delete(i); }
+        if (Math.abs(i - f) > 9 && !pinned.some(s => i >= s && i < s + 3) && slots[0].frame !== i && slots[1].frame !== i) { bitmap.close(); ready.delete(i); }
       }
       return slots.some(s => s.frame >= 0 && Math.abs(s.frame - f) < 14); // never a frame of another scene
     },
     // where a point of the scene lies in each frame, and its colour there
     glsl: `
       uniform sampler2D picA,picB;uniform vec3 atA,atB;uniform float blend;
-      vec4 one(sampler2D pic,vec3 at,vec2 w){vec2 p=(at.xy+vec2(w.x,${EYES.toFixed(4)}-w.y)/at.z)/vec2(${SIZE[0]}.,${SIZE[1]}.);vec2 k=step(vec2(.002),p)*step(p,vec2(.998));return texture2D(pic,p)*k.x*k.y;}
-      vec4 me(vec2 w){return blend<=.001?one(picA,atA,w):blend>=.999?one(picB,atB,w):mix(one(picA,atA,w),one(picB,atB,w),blend);}`
+      const vec2 SIZE=vec2(960.,720.);
+      vec4 tap(sampler2D pic,vec2 p){vec2 v=p/SIZE,k=step(vec2(.002),v)*step(v,vec2(.998));return texture2D(pic,v)*k.x*k.y;}
+      // sharp: a Catmull-Rom filter, which keeps edges crisp when the picture is shown larger than it is
+      vec4 one(sampler2D pic,vec3 at,vec2 w,bool sharp){
+        vec2 p=at.xy+vec2(w.x,${EYES.toFixed(4)}-w.y)/at.z;if(!sharp)return tap(pic,p);
+        vec2 c=floor(p-.5)+.5,f=p-c,a=f*(-.5+f*(1.-.5*f)),b=1.+f*f*(-2.5+1.5*f),d=f*(.5+f*(2.-1.5*f)),e=f*f*(-.5+.5*f),m=b+d,q=c+d/m,l=c-1.,r=c+2.;
+        vec4 s=tap(pic,vec2(q.x,l.y))*m.x*a.y+tap(pic,vec2(l.x,q.y))*a.x*m.y+tap(pic,q)*m.x*m.y+tap(pic,vec2(r.x,q.y))*e.x*m.y+tap(pic,vec2(q.x,r.y))*m.x*e.y;
+        s/=m.x*a.y+a.x*m.y+m.x*m.y+e.x*m.y+m.x*e.y;s=clamp(s,0.,1.);s.rgb=min(s.rgb,vec3(s.a));return s;}
+      vec4 me(vec2 w,bool sharp){return blend<=.001?one(picA,atA,w,sharp):blend>=.999?one(picB,atB,w,sharp):mix(one(picA,atA,w,sharp),one(picB,atB,w,sharp),blend);}`
   };
 }

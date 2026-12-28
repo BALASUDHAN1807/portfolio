@@ -7,7 +7,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const lenis = calm ? null : new Lenis({ lerp: .09, autoRaf: true }); // soft wheel scrolling
-let hero3d = null; // filled in when the character has loaded
+let hero3d = null; // filled in when the 3D picture has loaded
 
 $$("h1 i").forEach((e, i) => e.style.animationDelay = `${i * 35}ms`);
 
@@ -119,7 +119,7 @@ const moved = () => { follow(); stack(); };
 addEventListener("scroll", moved, { passive: true });
 document.fonts.ready.then(() => { $$("#dock a").forEach(a => a.removeAttribute("aria-current")); moved(); });
 
-// ---------- menu jumps: dive into his visor, come out in the next section
+// ---------- menu jumps: the camera dives in and comes out in the next section
 const cut = $("#cut"), slats = $$("#cut i"), word = $("#cut b");
 slats.forEach((s, i) => s.style.left = `${-6 + i * 16}%`);
 let busy = false;
@@ -195,7 +195,7 @@ clock(); setInterval(clock, 10000);
 // ---------- loading: a real percentage, and never longer than four seconds
 const root = document.documentElement, big = $("#cut em");
 async function fetchAll() {
-  const files = [["vendor/three.module.min.js", 690], ["assets/character.bin", 1094], ["me.js", 5], ["assets/me-home.bin", 978]];
+  const files = [["vendor/three.module.min.js", 690], ["assets/film-home.bin", 1667]];
   const total = files.reduce((n, f) => n + f[1], 0) * 1000; let got = 0;
   await Promise.all(files.map(async ([file]) => {
     const from = (await fetch(file)).body.getReader();
@@ -214,14 +214,12 @@ async function curtain(work) {
 }
 
 // ---------- the 3D picture. Without it, a still picture stands there
-async function character() {
+async function picture() {
   try {
     if (navigator.connection?.saveData) throw "data saver is on";
-    if (!("DecompressionStream" in window)) throw "browser too old";
     await fetchAll();
-    hero3d = await (await import("./character.js")).start($("#stage"), { calm });
-    if (!calm) $(".hint").hidden = false;
-    if (!calm && matchMedia("(hover:hover)").matches) $(".hint").textContent = "Move over me. There's someone underneath.";
+    hero3d = await (await import("./stage.js")).start($("#stage"), { calm });
+    if (!calm && matchMedia("(hover:hover)").matches) $(".hint").hidden = false;
   } catch (why) {
     console.info("Showing the still picture:", why);
     $("#stage").hidden = true; $("#still").src = "assets/me-still.webp"; $("#still").hidden = false;
@@ -231,4 +229,4 @@ async function character() {
     }, { passive: true });
   }
 }
-curtain(character());
+curtain(picture());

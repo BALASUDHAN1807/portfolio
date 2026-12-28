@@ -1,10 +1,10 @@
 # Portfolio
 
-My personal website: nine projects, led by me and by the hooded character who takes over when the work starts.
+My personal website: nine projects, led by a moving 3D portrait of me.
 
 **Live:** https://portfolio-balasudhan.vercel.app
 
-![The first screen: my name in crimson letters with me in front of it](assets/share-me.jpg)
+![The first screen: my name in crimson letters with me in front of it](assets/share-3d.jpg)
 
 ## The problem
 
@@ -13,13 +13,13 @@ Recruiters give a portfolio about a minute. This one shows who I am and what I b
 ## What it does
 
 - **The 3D me:** I type, my laptop breaks into sparks, I stand up and look at you. The scroll wheel moves me, frame by frame
-- **Move over me:** I burn open and the hooded character looks out. A click burns all of it
-- **Scroll:** the hood goes on, only the visor flies across, and the character forms again beside the next project
+- **Move your mouse:** I look where you go. A click sends a shock wave through the picture
+- **Scroll:** I break up into points of light and form again beside the next project, while its name storms past
 - **Year dial:** my way from the first college year to graduation, turning around me
 - **The door:** it opens into a room of curved screens with six more projects
 - **Skill balls:** they fall, pile up, and can be pushed, picked up and thrown
 - **Dots:** 18,000 points become a hand, a chip, a map of Tamil Nadu and a trophy
-- **Menu:** the camera dives into his visor and comes out in the next section
+- **Menu:** the camera dives in and comes out in the next section
 - **Write to me:** the contact page prepares your message for LinkedIn or email. Nothing is stored
 - **Play:** the 8 Puzzle card is a working puzzle that A* can solve in front of you
 - **Works for everyone:** without 3D, with reduced motion or on a slow phone, the full content is still there
@@ -36,10 +36,9 @@ No framework, no build step, no backend.
 | `scenes.js` | The words that light up, the year dial, the door and its room, the skill balls |
 | `boot.js` | Closes the curtain while the 3D loads. It opens after four seconds at the latest |
 | `puzzle.js` | The playable 8 Puzzle: A* against BFS, running in the page |
-| `character.js` | The character, the portrait in the scene, the burning edge between them, lights, dots and lens effects in Three.js and GLSL |
-| `assets/character.bin` | The sculpted character: an original shape made in code, compressed to 1 MB |
-| `me.js` | Plays the portrait: 179 frames without background, decoded just before they are needed |
-| `assets/me-*.bin`, `me.json` | The frames (3.4 MB), and where my eyes are in each one, so I stay steady while the camera moves |
+| `stage.js` | The portrait in the scene, the points of light he forms from, the red light, dots and lens effects in Three.js and GLSL |
+| `film.js` | Plays the portrait: 179 frames without background, decoded just before they are needed |
+| `assets/film-*.bin`, `film.json` | The frames (6 MB), and where my eyes are in each one, so I stay steady while the camera moves |
 | `email.txt` | Contact address. It appears on the site only if the file holds one |
 | `vercel.json` | Security headers |
 
