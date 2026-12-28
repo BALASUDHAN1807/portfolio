@@ -2,454 +2,187 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Balasudhan R — Developer</title>
-<meta name="description" content="Balasudhan R. B.Tech Computer Science student at SRM. Builds AI and full-stack software.">
-<meta name="theme-color" content="#0A0908">
-<style>
-:root{
-  --ink:#0A0908; --ink-2:#100E0D; --ink-3:#171413;
-  --rule:#2A2523; --rule-2:#3A3331;
-  --paper:#EFEAE4; --paper-2:#C4BCB4; --paper-dim:#8A807A;
-  --red:#D92D20; --red-br:#F04438; --red-deep:#7A1710;
-  --serif:ui-serif,Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua","Times New Roman",serif;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --max:1180px;
-}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font:17px/1.75 var(--serif);color:var(--paper-2);background:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--red-br);outline-offset:4px}
-.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 32px}
-.skip{position:absolute;left:-9999px;top:8px;z-index:400;background:var(--red);color:#fff;padding:12px 20px;font:600 14px var(--sans)}
-.skip:focus{left:8px}
-.label{font:600 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--paper-dim)}
-.label-red{color:var(--red-br)}
-.stage{position:relative;flex:none;width:var(--s,200px);height:var(--s,200px);perspective:1100px;perspective-origin:50% 44%}
-.gyro{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-17deg) rotateZ(-6deg)}
-.spin{position:absolute;inset:0;transform-style:preserve-3d;animation:orbit 34s linear infinite}
-@keyframes orbit{to{transform:rotateY(360deg)}}
-.ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--red);transform-style:preserve-3d}
-.r1{transform:rotateY(0deg);opacity:.92}
-.r2{transform:rotateY(45deg);opacity:.55}
-.r3{transform:rotateY(90deg);opacity:.78}
-.r4{transform:rotateY(135deg);opacity:.55}
-.r5{inset:11%;transform:rotateX(76deg);border-style:dashed;border-color:#F0443880;opacity:.8}
-.r6{inset:-9%;transform:rotateX(76deg) rotateZ(14deg);border-color:#D92D2038}
-.core{position:absolute;top:50%;left:50%;width:46%;height:46%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 34% 28%,#FF8A7A,#D92D20 46%,#8E1B13 100%);box-shadow:0 0 0 1px #00000050 inset,0 0 34px 2px #D92D2070,0 0 90px 12px #D92D2033;display:grid;place-items:center}
-.core::after{content:"";position:absolute;inset:11%;border-radius:50%;border:1px solid #FFFFFF3D}
-.core span{position:relative;display:block;text-align:center;font:700 calc(var(--s,200px) * .115)/1 var(--serif);color:#fff;letter-spacing:.04em;text-shadow:0 1px 2px #00000066}
-.core small{display:block;margin-top:.5em;font:600 calc(var(--s,200px) * .03)/1 var(--sans);letter-spacing:.3em;color:#FFFFFFC4}
-.stage::before{content:"";position:absolute;inset:-26%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#D92D201F,transparent 62%)}
-header{position:sticky;top:0;z-index:100;background:#0A0908E6;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
-header .wrap{display:flex;align-items:center;gap:24px;height:72px}
-.wordmark{display:flex;align-items:baseline;gap:11px;text-decoration:none;font:600 18px var(--serif);color:var(--paper);letter-spacing:.01em}
-.wordmark i{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block;flex:none;align-self:center}
-header nav{margin-left:auto;display:flex;gap:30px;overflow-x:auto;scrollbar-width:none}
-header nav::-webkit-scrollbar{display:none}
-header nav a{position:relative;padding:4px 0;text-decoration:none;white-space:nowrap;font:500 13.5px var(--sans);letter-spacing:.04em;color:var(--paper-dim);transition:color .25s}
-header nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .3s ease}
-header nav a:hover{color:var(--paper)}
-header nav a:hover::after{transform:scaleX(1);transform-origin:left}
-.hero{position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;width:70vw;height:70vw;max-width:900px;max-height:900px;right:-18vw;top:-26vw;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#D92D2026,transparent 64%)}
-.hero .wrap{position:relative;padding:104px 32px 76px}
-.hero-top{display:flex;align-items:flex-start;gap:48px}
-.hero-copy{flex:1;min-width:0}
-.hero .label{display:block;margin-bottom:34px}
-.hero h1{font:400 clamp(50px,9.4vw,124px)/0.96 var(--serif);color:var(--paper);letter-spacing:-.035em}
-.hero h1 em{font-style:italic;color:var(--red-br);text-shadow:0 1px 0 #00000080,0 18px 46px #D92D2026}
-.hero .say{margin-top:40px;max-width:46ch;font-size:19.5px;line-height:1.78;color:var(--paper-2)}
-.hero-links{display:flex;flex-wrap:wrap;gap:34px;margin-top:40px}
-.tlink{position:relative;text-decoration:none;font:500 15px var(--sans);letter-spacing:.03em;color:var(--paper);padding-bottom:7px}
-.tlink::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--rule-2)}
-.tlink::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.3,1)}
-.tlink:hover::before{transform:scaleX(1)}
-.tlink.strong{color:var(--red-br)}
-.tlink.strong::after{background:var(--red-deep)}
-.hero-seal{margin-top:8px}
-.hero-meta{display:flex;flex-wrap:wrap;gap:12px 48px;margin-top:64px;padding-top:26px;border-top:1px solid var(--rule);font:500 13px var(--sans);letter-spacing:.07em;color:var(--paper-dim)}
-.hero-meta b{color:var(--paper);font-weight:600}
-section{padding:106px 0;position:relative}
-section + section{border-top:1px solid var(--rule)}
-.shead{display:flex;align-items:baseline;gap:22px;margin-bottom:54px}
-.shead h2{font:400 clamp(30px,4.3vw,50px)/1.06 var(--serif);color:var(--paper);letter-spacing:-.028em}
-.shead .label{margin-left:auto;white-space:nowrap}
-.about{display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px;align-items:start}
-.about .side{position:sticky;top:110px}
-.about .side .label{display:block;margin-bottom:18px}
-.about .side dl{display:grid;gap:0;font:400 14.5px var(--sans)}
-.about .side dl>div{padding:12px 0;border-top:1px solid var(--rule)}
-.about .side dt{font:600 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--paper-dim);margin-bottom:4px}
-.about .side dd{margin:0;color:var(--paper)}
-.about .body p{font-size:19px;line-height:1.82;max-width:60ch;color:var(--paper-2)}
-.about .body p + p{margin-top:24px}
-.about .body .first::first-letter{float:left;font:400 76px/.76 var(--serif);color:var(--red);margin:7px 14px 0 0}
-blockquote{margin:46px 0 0;padding:4px 0 4px 30px;border-left:2px solid var(--red);font:italic 400 24px/1.6 var(--serif);color:var(--paper);max-width:46ch}
-.catalogue{border-top:1px solid var(--rule);perspective:1400px;perspective-origin:50% 50%}
-.entry{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.12fr) 136px;gap:28px;align-items:baseline;padding:30px 14px 30px 0;border-bottom:1px solid var(--rule);text-decoration:none;position:relative;transform-style:preserve-3d;transition:background .34s ease,padding-left .34s ease,transform .34s cubic-bezier(.2,.75,.3,1),box-shadow .34s ease}
-.entry::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.3,1)}
-.entry:hover{background:var(--ink-2);padding-left:18px;transform:translateZ(30px) rotateX(1.4deg);box-shadow:0 26px 60px -34px #000,0 0 44px -28px var(--red)}
-.entry:hover h3{transform:translateZ(16px)}
-.entry h3{transition:transform .34s cubic-bezier(.2,.75,.3,1)}
-.entry:hover::before{transform:scaleX(1)}
-.entry .no{font:500 13px var(--sans);letter-spacing:.14em;color:var(--paper-dim);transition:color .3s}
-.entry:hover .no{color:var(--red-br)}
-.entry h3{font:400 clamp(23px,2.6vw,31px)/1.2 var(--serif);color:var(--paper);letter-spacing:-.02em}
-.entry p{font-size:16px;line-height:1.66;color:var(--paper-dim)}
-.entry .right{text-align:right;font:500 12.5px var(--sans);letter-spacing:.1em;color:var(--paper-dim)}
-.entry .right b{display:block;font-weight:600;color:var(--paper-2);margin-bottom:5px}
-.entry .arrow{display:inline-block;margin-left:10px;color:var(--red);opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s}
-.entry:hover .arrow{opacity:1;transform:none}
-.entry-plain{cursor:default}
-.entry-plain:hover{transform:none;box-shadow:none;background:none;padding-left:0}
-.entry-plain:hover::before{transform:scaleX(0)}
-.cat-note{margin-top:26px;font:400 14px var(--sans);color:var(--paper-dim)}
-.cap{display:grid;grid-template-columns:repeat(auto-fit,minmax(224px,1fr));gap:0}
-.cap > div{padding:0 30px;border-left:1px solid var(--rule)}
-.cap > div:first-child{padding-left:0;border-left:0}
-.cap h3{font:400 21px var(--serif);color:var(--paper);margin-bottom:6px}
-.cap .label{display:block;margin-bottom:20px}
-.cap ul{list-style:none;padding:0;display:grid;gap:0}
-.cap li{padding:10px 0;border-top:1px solid var(--rule);font:400 15.5px var(--sans);color:var(--paper-2);display:flex;align-items:center;gap:12px}
-.cap li::before{content:"";width:4px;height:4px;flex:none;border-radius:50%;background:var(--red);opacity:.65}
-.journey{display:grid;gap:0}
-.leg{display:grid;grid-template-columns:186px minmax(0,1fr);gap:38px;padding:30px 0;border-top:1px solid var(--rule)}
-.leg:last-child{border-bottom:1px solid var(--rule)}
-.leg .when{font:500 13px var(--sans);letter-spacing:.1em;color:var(--red-br);display:flex;align-items:baseline;gap:12px}
-.leg .when::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);flex:none;transform:translateY(-2px)}
-.leg h3{font:400 23px/1.3 var(--serif);color:var(--paper);letter-spacing:-.018em;margin-bottom:7px}
-.leg p{font-size:16.5px;color:var(--paper-dim);max-width:62ch}
-.contact{display:flex;gap:56px;align-items:center;flex-wrap:wrap}
-.contact .body{flex:1;min-width:280px}
-.contact h2{font:400 clamp(38px,6.6vw,80px)/1.02 var(--serif);color:var(--paper);letter-spacing:-.035em}
-.contact h2 em{font-style:italic;color:var(--red-br)}
-.contact p{margin:26px 0 0;font-size:19px;max-width:44ch;color:var(--paper-2)}
-.mailto{display:inline-block;margin-top:36px;font:400 clamp(21px,3.1vw,34px) var(--serif);color:var(--paper);text-decoration:none;letter-spacing:-.015em;border-bottom:1px solid var(--rule-2);padding-bottom:7px;transition:color .3s,border-color .3s}
-.mailto:hover{color:var(--red-br);border-color:var(--red)}
-.elsewhere{display:flex;flex-wrap:wrap;gap:30px;margin-top:44px;padding-top:26px;border-top:1px solid var(--rule)}
-footer{border-top:1px solid var(--rule);padding:34px 0 44px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 36px;align-items:center;font:400 13px var(--sans);color:var(--paper-dim)}
-footer .right{margin-left:auto;letter-spacing:.09em}
-@media (prefers-reduced-motion:no-preference){
-  .enter{animation:rise .9s cubic-bezier(.2,.75,.3,1) both}
-  .e1{animation-delay:.05s}.e2{animation-delay:.13s}
-  .e3{animation-delay:.21s}.e4{animation-delay:.29s}.e5{animation-delay:.37s}
-  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-}
-@media(max-width:980px){
-  .about{grid-template-columns:1fr;gap:38px}
-  .about .side{position:static}
-  .entry{grid-template-columns:46px minmax(0,1fr);gap:8px 20px}
-  .entry p{grid-column:2}
-  .entry .right{grid-column:2;text-align:left;margin-top:8px}
-  .cap > div{padding:0 0 30px;border-left:0;border-top:1px solid var(--rule);padding-top:26px}
-  .cap > div:first-child{border-top:0;padding-top:0}
-  .leg{grid-template-columns:1fr;gap:10px}
-}
-@media(max-width:700px){
-  .wrap{padding:0 22px}
-  .hero .label{letter-spacing:.16em;line-height:1.5}
-  .hero .wrap{padding:66px 22px 56px}
-  .hero-top{flex-direction:column-reverse;align-items:flex-start;gap:34px}
-  .stage{--s:196px}
-  section{padding:72px 0}
-  .about .body .first::first-letter{font-size:60px}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
-  .spin{transform:rotateY(28deg)}
-  .entry:hover{transform:none}
-}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balasudhan R, AI and machine learning developer</title>
+<meta name="description" content="Portfolio of Balasudhan R, computer science student at SRM. Nine working projects in AI, machine learning and software, each with a live demo, code and measured results.">
+<meta name="theme-color" content="#070506">
+<link rel="canonical" href="https://balasudhan-portfolio.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Balasudhan R">
+<meta property="og:description" content="I build AI that has to prove itself. Nine working projects, each with a live demo.">
+<meta property="og:url" content="https://balasudhan-portfolio.vercel.app/">
+<meta property="og:image" content="https://balasudhan-portfolio.vercel.app/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="site.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#echogesture">Skip to the work</a>
 
-<header>
-  <div class="wrap">
-    <a class="wordmark" href="#top"><i aria-hidden="true"></i>Balasudhan&nbsp;R</a>
-    <nav aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#capability">Capability</a>
-      <a href="#journey">Journey</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
+<!-- Fixed layers, back to front: red light, name, passing words, character, floor shadow -->
+<div id="light" aria-hidden="true"></div>
+<div id="name"><h1><span class="sr">Balasudhan R</span><span class="letters" aria-hidden="true"><i>B</i><i>A</i><i>L</i><i class="gap">A</i><i>S</i><i>U</i><i>D</i><i>H</i><i>A</i><i>N</i></span></h1></div>
+<div id="rush" aria-hidden="true"><p></p></div>
+<img id="still" alt="" width="900" height="840" hidden>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="floor" aria-hidden="true"></div>
 
-<main id="main">
+<header><a class="me" href="#top">Balasudhan R</a></header>
+<nav id="dock" aria-label="Main"><i aria-hidden="true"></i><a href="#top">Home</a><a href="#echogesture">Work</a><a href="#wins">Wins</a><a href="#more">More</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 
-<div class="hero" id="top">
-  <div class="wrap">
-    <div class="hero-top">
-      <div class="hero-copy">
-        <span class="label enter e1">Vanakkam — Kattankulathur, Tamil Nadu</span>
-        <h1 class="enter e2">Balasudhan R,<br>developer of<br><em>working things.</em></h1>
-        <p class="say enter e3">
-          I am a Computer Science student at SRM. I take a messy signal — sensor
-          readings, server logs, a queue, someone describing a symptom — and turn
-          it into software a person can open and use.
-        </p>
-        <div class="hero-links enter e4">
-          <a class="tlink strong" href="#work">See the work</a>
-          <a class="tlink" href="#contact">Get in touch</a>
-          <a class="tlink" href="https://github.com/BALASUDHAN1807" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
-
-      <div class="hero-seal enter e5">
-        <div class="stage" style="--s:232px" role="img" aria-label="A rotating medallion of rings around a red core bearing the initials B R">
-          <div class="gyro"><div class="spin">
-            <i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i>
-            <i class="ring r4"></i><i class="ring r5"></i><i class="ring r6"></i>
-          </div></div>
-          <div class="core"><span>BR<small>SRM</small></span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-meta enter e5">
-      <span><b>B.Tech CSE</b> · SRM Institute of Science and Technology</span>
-      <span>Graduating <b>2028</b></span>
-      <span><b>Open</b> to internships</span>
-    </div>
-  </div>
-</div>
-
-<section id="work">
-  <div class="wrap">
-    <div class="shead">
-      <h2>Selected work</h2>
-      <span class="label">Eight projects</span>
-    </div>
-
-    <div class="catalogue">
-      <a class="entry" href="https://github.com/BALASUDHAN1807/smart_health_ai" target="_blank" rel="noopener">
-        <span class="no">01</span>
-        <h3>Smart Health AI<span class="arrow" aria-hidden="true">→</span></h3>
-        <p>A symptom checker that reads what a person describes in their own words, maps it
-           to likely causes, and suggests a next step instead of guessing at a diagnosis.</p>
-        <span class="right"><b>Python · AI</b>smart_health_ai</span>
-      </a>
-
-      <a class="entry" href="https://github.com/BALASUDHAN1807/WaferSense-AI" target="_blank" rel="noopener">
-        <span class="no">02</span>
-        <h3>WaferSense AI<span class="arrow" aria-hidden="true">→</span></h3>
-        <p>Computer-vision quality control for semiconductor devices. It finds each chip package
-           in a camera image, measures the defects, and decides pass, rework or scrap.</p>
-        <span class="right"><b>Python · Computer Vision</b>WaferSense-AI</span>
-      </a>
-
-      <a class="entry" href="https://github.com/BALASUDHAN1807/airguard" target="_blank" rel="noopener">
-        <span class="no">03</span>
-        <h3>AirGuard<span class="arrow" aria-hidden="true">→</span></h3>
-        <p>Live air quality and a 24-hour forecast for the 38 districts of Tamil Nadu. It says
-           plainly when the air has crossed into unhealthy.</p>
-        <span class="right"><b>Python · Data</b>airguard</span>
-      </a>
-
-      <a class="entry" href="https://github.com/BALASUDHAN1807/onlinebanking" target="_blank" rel="noopener">
-        <span class="no">04</span>
-        <h3>Secure Online Banking<span class="arrow" aria-hidden="true">→</span></h3>
-        <p>Accounts, balances and transfers, built with careful handling of user data at every
-           step. Every feature had a security question attached to it.</p>
-        <span class="right"><b>Java · SQL</b>onlinebanking</span>
-      </a>
-
-      <div class="entry entry-plain">
-        <span class="no">05</span>
-        <h3>PrepWise AI</h3>
-        <p>Interview preparation and career guidance. It generates questions, reviews the
-           answers given, and points to the specific thing worth working on next.</p>
-        <span class="right"><b>Generative AI</b>Not public yet</span>
-      </div>
-
-      <div class="entry entry-plain">
-        <span class="no">06</span>
-        <h3>CampusFlow</h3>
-        <p>Queue management for busy campus counters. It shows where the wait actually is and
-           smooths the rush, so nobody stands around without knowing how long they have.</p>
-        <span class="right"><b>JavaScript</b>Not public yet</span>
-      </div>
-
-      <div class="entry entry-plain">
-        <span class="no">07</span>
-        <h3>FocusTube</h3>
-        <p>A study tracker that watches what you actually watch during a session and tells you
-           honestly when it has drifted off topic.</p>
-        <span class="right"><b>JavaScript</b>Not public yet</span>
-      </div>
-
-      <a class="entry" href="https://github.com/BALASUDHAN1807/CAREER-ZERO" target="_blank" rel="noopener">
-        <span class="no">08</span>
-        <h3>CAREER//ZERO<span class="arrow" aria-hidden="true">→</span></h3>
-        <p>A placement-prep game you can play in the browser. It tracks how well you know each
-           skill, adjusts the difficulty, and brings back what you are forgetting.</p>
-        <span class="right"><b>Python · Pygame</b>CAREER-ZERO</span>
-      </a>
-    </div>
-
-    <p class="cat-note">Linked entries open on GitHub. PrepWise AI, CampusFlow and FocusTube have no public repository yet.</p>
+<main>
+<section id="top" class="scene">
+  <dl class="proof">
+    <dt>9</dt><dd>projects you can open right now</dd>
+    <dt>84.1%</dt><dd>of signs read correctly by EchoGesture</dd>
+    <dt>1</dt><dd>hackathon award, among 30+ teams</dd>
+  </dl>
+  <div>
+    <p class="lead">I build AI that has to prove itself.</p>
+    <p class="soft">Computer science at SRM, class of 2028. Open to internships.</p>
+    <div class="go"><a href="#echogesture">See the work</a><a href="#contact">Contact</a></div>
+    <p class="hint" hidden>Go on, click him.</p>
   </div>
 </section>
 
-<section id="about">
-  <div class="wrap">
-    <div class="shead">
-      <h2>About</h2>
-      <span class="label">Who is writing</span>
-    </div>
-
-    <div class="about">
-      <aside class="side">
-        <span class="label">At a glance</span>
-        <dl>
-          <div><dt>Degree</dt><dd>B.Tech, Computer Science and Engineering</dd></div>
-          <div><dt>Institution</dt><dd>SRM IST, Kattankulathur</dd></div>
-          <div><dt>Graduating</dt><dd>2028</dd></div>
-          <div><dt>Focus</dt><dd>Applied ML, full-stack web</dd></div>
-          <div><dt>Status</dt><dd style="color:var(--red-br)">Open to internships</dd></div>
-        </dl>
-      </aside>
-
-      <div class="body">
-        <p class="first">
-          Most of what I know did not come from a syllabus. It came from picking a problem
-          that annoyed me, building something that solved it, and putting it somewhere other
-          people could actually use it. That is a slower way to learn and a far more honest one.
-        </p>
-        <p>
-          My focus is applied machine learning delivered through full-stack web applications.
-          The thread running through everything I have built is the same shape: take a noisy
-          real-world signal, make sense of it, and show a person what to do next.
-        </p>
-        <blockquote>
-          A project that nobody can open is a draft, not a project.
-        </blockquote>
-        <p style="margin-top:30px">
-          I am looking for internships and project work where there is something real to
-          build and someone to build it for.
-        </p>
-      </div>
-    </div>
+<section id="echogesture" class="scene work" data-word="Sign">
+  <div>
+    <h2>EchoGesture</h2>
+    <p>Watches you sign a word in American Sign Language and tells you if you got it right. The video never leaves your device.</p>
+    <p class="num" data-n="84.1">84.1%</p>
+    <p class="soft">of 258 real test videos read correctly, 100 words</p>
+    <div class="go"><a href="https://echogesture.vercel.app">Live demo</a><a href="https://github.com/BALASUDHAN1807/echogesture">Code</a></div>
+    <details>
+      <summary>How it was built</summary>
+      <img src="assets/shots/echogesture.webp" alt="EchoGesture confirming the sign for Help, with a drawing of the hands' path" width="1120" height="700" loading="lazy">
+      <h3>Problem</h3><p>People who learn sign language mostly practise alone. Nobody tells them if a sign was right.</p>
+      <h3>Solution</h3><p>MediaPipe turns each camera picture into body and hand points. A small network, trained from scratch, reads those points and names the word. The model is 1.7 MB, so it runs in the browser, even offline.</p>
+      <h3>Hard part</h3><p>The browser had to give the same answers as the Python model, so the app was checked on the same 258 test videos.</p>
+      <h3>Limits</h3><p>It knows single words, not sentences, and not yet Indian Sign Language. When it isn't sure, it says so.</p>
+      <p class="tools">Python, PyTorch, ONNX, MediaPipe, JavaScript</p>
+    </details>
   </div>
 </section>
 
-<section id="capability">
-  <div class="wrap">
-    <div class="shead">
-      <h2>Capability</h2>
-      <span class="label">What I build with</span>
-    </div>
-
-    <div class="cap">
-      <div>
-        <h3>Languages</h3>
-        <span class="label label-red">Core</span>
-        <ul><li>Python</li><li>Java</li><li>C and C++</li><li>JavaScript</li><li>SQL</li></ul>
-      </div>
-      <div>
-        <h3>Web</h3>
-        <span class="label label-red">Full-stack</span>
-        <ul><li>HTML and CSS</li><li>React</li><li>Node.js</li><li>Flask</li><li>FastAPI</li></ul>
-      </div>
-      <div>
-        <h3>Data and AI</h3>
-        <span class="label label-red">Growing</span>
-        <ul><li>Machine learning</li><li>Generative AI</li><li>MongoDB</li><li>Pandas</li><li>NumPy</li></ul>
-      </div>
-      <div>
-        <h3>Environment</h3>
-        <span class="label label-red">Day to day</span>
-        <ul><li>Git and GitHub</li><li>Linux</li><li>VS Code</li><li>Vercel</li><li>Render</li></ul>
-      </div>
-    </div>
+<section id="wafersense" class="scene work right" data-word="Inspect">
+  <div>
+    <h2>WaferSense AI</h2>
+    <p>Looks at a chip package, finds and measures each defect, then decides: pass, rework or scrap.</p>
+    <p class="num" data-n="95.1">95.1%</p>
+    <p class="soft">of 307 computer-generated test parts judged correctly</p>
+    <div class="go"><a href="https://semiconductor-qc.vercel.app">Live demo</a><a href="https://github.com/BALASUDHAN1807/WaferSense-AI">Code</a></div>
+    <details>
+      <summary>How it was built</summary>
+      <img src="assets/shots/wafersense.webp" alt="WaferSense AI dashboard with inspected chip packages and their results" width="1120" height="700" loading="lazy">
+      <h3>Problem</h3><p>A tiny crack or missing pin can ruin a chip, and checking parts by eye is slow and tiring.</p>
+      <h3>Solution</h3><p>One model finds every package in the picture, a second outlines its defects. The system measures each defect in millimetres and applies clear rules for the decision.</p>
+      <h3>Hard part</h3><p>Training needs exact outlines of every defect, so the training pictures are generated in code. The idea was then tested on real photographs from the public MVTec dataset, where defect detection scored 0.948 AUROC.</p>
+      <h3>Limits</h3><p>On real photos the pass, rework or scrap decision was right 86.7% of the time. Only 40 of those photos show defects, so that number could move by about ten points.</p>
+      <p class="tools">Python, YOLO11, U-Net, PyTorch, FastAPI, Streamlit, SQLite</p>
+    </details>
   </div>
 </section>
 
-<section id="journey">
-  <div class="wrap">
-    <div class="shead">
-      <h2>Journey</h2>
-      <span class="label">Education and milestones</span>
-    </div>
-
-    <div class="journey">
-      <div class="leg">
-        <span class="when">2024 — 2028</span>
-        <div>
-          <h3>B.Tech, Computer Science and Engineering</h3>
-          <p>SRM Institute of Science and Technology, Kattankulathur. Core computer science
-             alongside self-directed project work.</p>
-        </div>
-      </div>
-      <div class="leg">
-        <span class="when">2025</span>
-        <div>
-          <h3>First full-stack builds</h3>
-          <p>Shipped the Secure Online Banking System and Smart Health AI — the first things
-             I put in front of other people.</p>
-        </div>
-      </div>
-      <div class="leg">
-        <span class="when">2026</span>
-        <div>
-          <h3>Applied machine learning</h3>
-          <p>Moved from courses to project-based ML, building detection and prediction into
-             real applications rather than leaving them in notebooks.</p>
-        </div>
-      </div>
-      <div class="leg">
-        <span class="when">2026 — now</span>
-        <div>
-          <h3>Hackathons and team builds</h3>
-          <p>Building and pitching working prototypes under deadline with student teams, and
-             looking for an internship to take this further.</p>
-        </div>
-      </div>
-    </div>
+<section id="climatepred" class="scene work" data-word="Predict">
+  <div>
+    <h2>ClimatePred AI</h2>
+    <p>Predicts tomorrow's highest temperature for six cities in Tamil Nadu and explains why. Built by a team of five.</p>
+    <p class="num" data-n="1.0" data-unit=" °C">1.0 °C</p>
+    <p class="soft">average error on 20 months the model had never seen</p>
+    <div class="go"><a href="https://climatepred-ai.onrender.com">Live demo</a><a href="https://github.com/BALASUDHAN1807/CLIMATEPRED-X">Code</a></div>
+    <p class="wake">Free hosting: the first visit can take a minute.</p>
+    <details>
+      <summary>How it was built</summary>
+      <img src="assets/shots/climatepred.webp" alt="ClimatePred AI predicting 30.4 degrees for Chennai, next to the recorded 31.5" width="1120" height="700" loading="lazy">
+      <h3>Problem</h3><p>City heat is a health risk, and a forecast is more useful when people can see what drives it.</p>
+      <h3>Solution</h3><p>Several kinds of model were compared on ten years of NASA weather data. The best one, XGBoost, runs in the app, and SHAP shows which readings pushed each answer up or down.</p>
+      <h3>Hard part</h3><p>Weather data makes cheating easy. The test period comes strictly after the training period, and the model was also tested on cities it had never seen. It beat "same as today" in all six.</p>
+      <h3>Limits</h3><p>"Same as today" is already only 1.14 °C off, so the gain is real but small. This is a student project, not an official forecast.</p>
+      <p class="tools">Python, XGBoost, scikit-learn, SHAP, Gradio</p>
+    </details>
   </div>
 </section>
 
-<section id="contact">
-  <div class="wrap">
-    <div class="contact">
-      <div class="body">
-        <span class="label">Get in touch</span>
-        <h2 style="margin-top:22px">Let's build<br><em>something real.</em></h2>
-        <p>Open to internships, freelance work, and projects worth doing.
-           Email reaches me fastest.</p>
-        <a class="mailto" href="mailto:rbalasudhan1807@gmail.com">rbalasudhan1807@gmail.com</a>
-        <div class="elsewhere">
-          <a class="tlink" href="https://github.com/BALASUDHAN1807" target="_blank" rel="noopener">GitHub</a>
-          <a class="tlink" href="https://www.linkedin.com/in/rbalasudhan/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="tlink" href="https://www.instagram.com/balx_ffcl.18/" target="_blank" rel="noopener">Instagram</a>
-        </div>
-      </div>
-      <div class="stage" style="--s:176px" role="img" aria-label="A rotating medallion of rings around a red core bearing the initials B R">
-        <div class="gyro"><div class="spin">
-          <i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i>
-          <i class="ring r4"></i><i class="ring r5"></i><i class="ring r6"></i>
-        </div></div>
-        <div class="core"><span>BR<small>2026</small></span></div>
-      </div>
-    </div>
+<section id="wins" class="scene work right" data-word="Win">
+  <div>
+    <h2>Best Implementation Award</h2>
+    <p>Iridescence 1.0, a 36-hour hackathon by the Game Developers Community at SRM. My team built CAREER//ZERO, a game that trains students for placements.</p>
+    <p class="num" data-n="30" data-unit="+" data-places="0">30+</p>
+    <p class="soft">teams competed in September 2026</p>
+    <div class="go"><a href="https://balasudhan1807.github.io/CAREER-ZERO/">Play it</a><a href="https://github.com/BALASUDHAN1807/CAREER-ZERO">Code</a></div>
+    <p class="also"><b>Also entered:</b> Samsung PRISM XR Hackathon 2026, Track 2, with EchoGesture</p>
   </div>
 </section>
 
+<section id="more" data-word="More">
+  <h2>More work</h2>
+  <ul>
+    <li>
+      <div><h3>KDBank</h3><p>An online bank with accounts, transfers, statements and a staff desk. The same money can't be spent twice at once, and a double click can't pay twice. No real money.</p><p class="tools">Java 17, Servlets, JSP, MySQL, Postgres</p>
+      <p class="links"><a href="https://kdbank-demo.vercel.app">Live demo<span class="sr"> of KDBank</span></a><a href="https://github.com/BALASUDHAN1807/onlinebanking">Code<span class="sr"> of KDBank</span></a></p></div>
+      <img src="assets/shots/kdbank.webp" alt="KDBank dashboard with sample accounts and a transfer form" width="1120" height="700" loading="lazy">
+    </li>
+    <li>
+      <div><h3>CAREER//ZERO</h3><p>The hackathon winner, since rebuilt as a full game in Python. It learns which skills you are weak in, brings back what you are forgetting, and ends with a three-round mock interview.</p><p class="tools">Python, Pygame</p>
+      <p class="links"><a href="https://balasudhan1807.github.io/CAREER-ZERO/">Play it<span class="sr">: CAREER//ZERO</span></a><a href="https://github.com/BALASUDHAN1807/CAREER-ZERO">Code<span class="sr"> of CAREER//ZERO</span></a></p></div>
+      <img src="assets/shots/careerzero.webp" alt="A boss battle in CAREER//ZERO" width="1120" height="700" loading="lazy">
+    </li>
+    <li>
+      <div><h3>CampusFlow</h3><p>A queue for college service desks. In class when your number is called? Your place is held for a while, but one absent student can never block the whole line.</p><p class="tools">Python, Flask, PostgreSQL</p>
+      <p class="links"><a href="https://campusflow-fawn.vercel.app">Live demo<span class="sr"> of CampusFlow</span></a><a href="https://github.com/BALASUDHAN1807/Campusflow">Code<span class="sr"> of CampusFlow</span></a></p></div>
+      <img src="assets/shots/campusflow.webp" alt="CampusFlow start page" width="1120" height="700" loading="lazy">
+    </li>
+    <li>
+      <div><h3>AirGuard TN</h3><p>Air quality now and for the next 24 hours in all 38 districts of Tamil Nadu, with health advice and alerts in English and Tamil.</p><p class="tools">Python, Flask, Open-Meteo data</p>
+      <p class="links"><a href="https://airguard-sy6i.onrender.com">Live demo<span class="sr"> of AirGuard TN</span></a><a href="https://github.com/BALASUDHAN1807/airguard">Code<span class="sr"> of AirGuard TN</span></a></p><p class="wake">The first visit can take a minute.</p></div>
+      <img src="assets/shots/airguard.webp" alt="AirGuard TN showing the air quality of each district" width="1120" height="700" loading="lazy">
+    </li>
+    <li>
+      <div><h3>SmartHealth AI</h3><p>Describe your symptoms and see how urgent they look. Safety rules check every AI answer, so chest pain is never called routine. It is not a diagnosis.</p><p class="tools">Python, Flask, Groq</p>
+      <p class="links"><a href="https://smart-health-ai-t1l2.onrender.com">Live demo<span class="sr"> of SmartHealth AI</span></a><a href="https://github.com/BALASUDHAN1807/smart_health_ai">Code<span class="sr"> of SmartHealth AI</span></a></p><p class="wake">The first visit can take a minute.</p></div>
+      <img src="assets/shots/smarthealth.webp" alt="SmartHealth AI start page" width="1120" height="700" loading="lazy">
+    </li>
+    <li>
+      <div><h3>8 Puzzle Solver</h3><p>Watch three search methods solve the same puzzle. BFS looks almost everywhere. A* goes nearly straight to the answer, and the counter shows the difference.</p><p class="tools">Python, Flask, JavaScript</p>
+      <p class="links"><a href="https://8-puzzle-game-nu.vercel.app">Live demo<span class="sr"> of 8 Puzzle Solver</span></a><a href="https://github.com/BALASUDHAN1807/8-puzzle-game">Code<span class="sr"> of 8 Puzzle Solver</span></a></p></div>
+      <img id="puzzle" src="assets/shots/puzzle.webp" alt="8 Puzzle Solver with a shuffled board and three algorithms" width="1120" height="700" loading="lazy">
+    </li>
+  </ul>
+</section>
+
+<section id="about" class="scene" data-word="About">
+  <div>
+    <h2>A project nobody can open is only a draft.</h2>
+    <p>So I finish things. I pick a problem that annoys me, build something that solves it, measure it honestly, and put it where people can use it.</p>
+    <dl>
+      <dt>Languages</dt><dd>Python, Java, C, C++, JavaScript, SQL</dd>
+      <dt>AI and data</dt><dd>PyTorch, scikit-learn, XGBoost, ONNX, MediaPipe, pandas</dd>
+      <dt>Building</dt><dd>Flask, FastAPI, Node.js, React, PostgreSQL, MySQL, MongoDB</dd>
+      <dt>Every day</dt><dd>Git, Linux, VS Code, Vercel, Render</dd>
+    </dl>
+    <ol>
+      <li><b>2026</b> Winter research intern, Machine Vision Intelligence Lab, SRM: lung CT scans</li>
+      <li><b>2026</b> Full-stack (MERN) intern, Tamizhan Skills</li>
+      <li><b>2026</b> Best Implementation Award, Iridescence 1.0</li>
+      <li><b>2024</b> B.Tech in Computer Science, SRM Kattankulathur, 8.34 CGPA so far. NPTEL certified in Java</li>
+    </ol>
+  </div>
+</section>
+
+<section id="contact" class="scene" data-word="Talk">
+  <div>
+    <h2>Got something hard?</h2>
+    <p>Send it to me. I'm looking for internships and research where something real has to be built.</p>
+    <p class="mail" hidden><a></a></p>
+    <div class="go"><a href="https://www.linkedin.com/in/rbalasudhan">LinkedIn</a><a href="https://github.com/BALASUDHAN1807">GitHub</a><button id="copy" type="button" hidden>Copy email</button></div>
+    <p class="fine">Tamil Nadu outline from <a href="https://github.com/VictorCazanave/svg-maps">svg-maps</a>, CC BY 4.0.</p>
+  </div>
+</section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Balasudhan R</span>
-    <span>Written in HTML and CSS. No frameworks, no JavaScript.</span>
-    <span class="right">Kattankulathur · Tamil Nadu</span>
-  </div>
-</footer>
-
+<!-- The curtain for menu jumps -->
+<div id="cut" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
 </body>
 </html>
