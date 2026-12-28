@@ -122,7 +122,7 @@ async function jump(id, record = true) {
   const land = () => {
     const top = to.offsetTop;
     lenis ? lenis.scrollTo(top, { immediate: true, force: true }) : scrollTo({ top, behavior: "instant" });
-    if (record) history.pushState(null, "", id === "top" ? location.pathname : `#${id}`);
+    try { if (record) history.pushState(null, "", id === "top" ? location.pathname : `#${id}`); } catch { /* some embedded views refuse this */ }
     to.tabIndex = -1; to.focus({ preventScroll: true });
   };
   if (calm) return land();
