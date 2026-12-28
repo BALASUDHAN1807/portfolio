@@ -44,7 +44,8 @@ h1 .gap{margin-right:.56em}
 #rush{z-index:1;display:grid;align-content:center;overflow:hidden;opacity:0}
 #rush p{font:400 62vh/.92 var(--title);white-space:nowrap;width:max-content;color:#57091A;will-change:transform}
 #stage{width:100%;height:100%;z-index:2}
-#still{z-index:2;inset:auto auto 0 41.5%;translate:-50% 0;height:84vh;width:auto;max-width:none}
+#still{z-index:2;inset:32vh auto auto 41.5%;translate:-53.8% 0;height:82.4vh;width:auto;max-width:none;filter:brightness(1.22)}
+#still.gone{opacity:0!important;transition:opacity .5s}
 /* the year dial glows behind him */
 #dial{z-index:1;inset:46vh auto auto 25%;width:min(92vh,41vw);height:min(92vh,41vw);translate:-50% -50%;opacity:0;overflow:visible}
 #dial path,#dial line{fill:none;stroke:#ffffff52;stroke-width:3}
@@ -269,7 +270,7 @@ form .go{margin-top:8px}
 /* squarer windows: the name moves below the top, he stands under it */
 @media (min-width:700px) and (max-aspect-ratio:4/3){
   #name{padding-bottom:20vh}
-  #still{height:66vh}
+  #still{height:70vh;top:36vh}
 }
 
 /* ---------- phones */
@@ -300,7 +301,7 @@ form .go{margin-top:8px}
   #more ul{gap:22px}
   #dock a{padding:0 10px;font-size:17px;min-height:44px}
   #more li .shot,#more li>img{order:-1}
-  #still{left:50%;height:62vh;bottom:16vh}
+  #still{left:50%;top:22.5vh;height:109vh}
   .long{padding:0}
   .long>.pin{padding:46svh 20px 96px;justify-content:flex-end}
   #about .pin{padding-top:42svh}

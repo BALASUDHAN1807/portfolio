@@ -184,19 +184,15 @@ form.addEventListener("submit", async e => {
 const clock = () => $("#clock").textContent = `It's ${new Date().toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit" })} in Chennai now.`;
 clock(); setInterval(clock, 10000);
 
-// ---------- loading: a real percentage, and never longer than four seconds
+// ---------- loading: a real percentage, and never longer than three seconds
 const root = document.documentElement, big = $("#cut em");
-async function fetchAll() {
-  const files = [["vendor/three.module.min.js", 690], ["assets/film2/home.bin", 2025]];
-  const total = files.reduce((n, f) => n + f[1], 0) * 1000; let got = 0;
-  await Promise.all(files.map(async ([file]) => {
-    const from = (await fetch(file)).body.getReader();
-    for (let part; !(part = await from.read()).done;) { got += part.value.length; big.textContent = Math.min(99, Math.round(got / total * 100)); }
-  }));
+async function count(file, size) {
+  const from = (await fetch(file)).body.getReader(); let got = 0;
+  for (let part; !(part = await from.read()).done;) { got += part.value.length; big.textContent = Math.min(99, Math.round(got / size * 100)); }
 }
 async function curtain(work) {
   if (!root.classList.contains("loading")) return;
-  await Promise.race([work, wait(4000)]);
+  await Promise.race([work, wait(3000)]);
   big.textContent = "100"; await wait(160);
   cut.style.visibility = "visible"; root.classList.remove("loading");
   big.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(1.5)" }], { duration: 300, fill: "forwards" });
@@ -205,20 +201,22 @@ async function curtain(work) {
   big.textContent = "";
 }
 
-// ---------- the 3D picture. Without it, a still picture stands there
+// ---------- the 3D picture. Until it is here, and where it can't run, a still picture stands there
+addEventListener("scroll", () => {
+  if (hero3d) return;
+  $("#still").style.opacity = Math.max(0, 1 - scrollY / innerHeight * 1.6);
+  $("#name").style.opacity = Math.max(0, 1 - scrollY / innerHeight * 1.5);
+}, { passive: true });
 async function picture() {
   try {
     if (navigator.connection?.saveData) throw "data saver is on";
-    await fetchAll();
-    hero3d = await (await import("./stage.js")).start($("#stage"), { calm });
+    await count("vendor/three.module.min.js", 691648);
+    hero3d = await (await import("./stage.js")).start($("#stage"), { calm, shownAlready: () => !root.classList.contains("loading") });
+    $("#still").classList.add("gone"); // the moving portrait takes over
     if (!calm && matchMedia("(hover:hover)").matches) $(".hint").hidden = false;
   } catch (why) {
     console.info("Showing the still picture:", why);
-    $("#stage").hidden = true; $("#still").src = "assets/me-still.webp"; $("#still").hidden = false;
-    addEventListener("scroll", () => {
-      $("#still").style.opacity = Math.max(0, 1 - scrollY / innerHeight * 1.6);
-      $("#name").style.opacity = Math.max(0, 1 - scrollY / innerHeight * 1.5);
-    }, { passive: true });
+    $("#stage").hidden = true;
   }
 }
 curtain(picture());

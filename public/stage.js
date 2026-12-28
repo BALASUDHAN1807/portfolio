@@ -204,16 +204,17 @@ function makeLens(gl, samples) {
 }
 
 // ---------- start
-export async function start(canvas, { calm }) {
+export async function start(canvas, { calm, shownAlready }) {
   const phone = innerWidth < 700;
   const gl = new T.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: "high-performance" });
   let cap = 2;
   const sharp = () => Math.min(Math.max(devicePixelRatio, phone ? 1 : 1.25), cap, Math.sqrt(3.4e6 / (innerWidth * innerHeight)));
   const me = portrait(), reel = me.reel;
-  const [land] = await Promise.all([outline(), reel.load("home")]);
-  await reel.decode(130);
-  const starts = [104, 157, 190];
-  const later = reel.load("work").then(() => Promise.all(SCENES.filter(s => s.still).map(s => reel.picture(s.still)))).then(() => reel.pin(starts)).catch(() => {}); // the rest comes while the first screen is being looked at
+  const home = reel.load("home"), [land] = await Promise.all([outline(), home.first]);
+  await reel.decode(172);
+  // the rest comes while the first screen is being looked at: first the pictures, then the long part of the film
+  const starts = [104, 157, 190], pictures = SCENES.filter(s => s.still).map(s => s.still);
+  const later = home.done.then(() => Promise.all(pictures.map(reel.picture))).then(() => reel.load("work").done).then(() => reel.pin(starts)).catch(() => {});
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(FOV, 1, .03, 40);
   const dots = makeDots(phone ? 9000 : 18000, land);
   scene.add(me.m, dots.points, smoke(phone ? 2 : 4));
@@ -262,8 +263,9 @@ export async function start(canvas, { calm }) {
     const [a, b] = SCENES[n].film, y = scrollY, top = sections[n].offsetTop, sway = 1.6 * Math.sin((played - 1.85) * 1.1);
     if (n === 0) { // the laptop breaks up and he turns to you; later he looks where the pointer goes
       if (calm) return b;
+      if (played < .3 && !reel.has(169)) played = 2; // slow connection: no entrance, he simply stands there
       if (played < 1.85) return Math.min(b - 1, a + played * 23);
-      return mix(b + sway, 153, mouse ? step01(.15, .85, sx) : 0);
+      return mix(b + sway, 153, mouse && reel.has(169) ? step01(.15, .85, sx) : 0);
     }
     if (n === 1) return mix(a, b, clamp((y - top + H * .25) / (sections[2].offsetTop - top + H * .25)));
     if (n === 2) return mix(a, W < 700 ? 178 : b, stay);
@@ -373,9 +375,10 @@ export async function start(canvas, { calm }) {
     hidden: covered,
     dive: v => { diveTo = v; if (v) jolt = 1; },
     arrive: () => { p = where(); scene_ = Math.round(p); dive = 1; jolt = 1; shown = 0; act = -1; frame_ = NaN; passed = half(p); shock(.5, .55, 1.3); },
-    at: () => String(typeof frame_ === "number" ? Math.round(frame_) : frame_), me: () => U.me.value, later, skip: () => { born = 1; shown = 1; played = 3; },
+    at: () => String(typeof frame_ === "number" ? Math.round(frame_) : frame_), me: () => U.me.value, later, skip: () => { born = shown = 1; act = 0; played = 3; frame_ = NaN; },
     frame, hold: false, finish: () => gl.getContext().finish()
   };
+  if (shownAlready()) api.skip(); // the still picture is already being looked at: take over without a show
   window.portrait3d = api;
   requestAnimationFrame(loop);
   return api;

@@ -1,7 +1,7 @@
 """Cut a still portrait out of its background for the website.
 
-    python tools/picture.py front.png --name film2 --as front
-    python tools/picture.py laptop.png --name film2 --as laptop --also 1126,418 1213,408 1112,662 1010,724
+    python tools/picture.py front.png --name film4 --as front
+    python tools/picture.py laptop.png --name film4 --as laptop --also 1126,418 1213,408 1112,662 1010,724
 
 --also adds a shape the model can't see, as corner points. Use it once for every shape.
 """

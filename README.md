@@ -31,7 +31,7 @@ A Flask app in Python writes the page, solves the puzzle and draws the dial. Jav
 ```
 portfolio/content.py --> app.py + templates/ --> the page --> your browser
                          app.py /api/solve   <--> the puzzle card
-my film --> tools/film.py --> public/assets/film2 --> public/stage.js (3D)
+my film --> tools/film.py --> public/assets/film3 --> public/stage.js (3D)
 ```
 
 | Python | What it does |

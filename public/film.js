@@ -4,12 +4,28 @@ import * as T from "./vendor/three.module.min.js";
 
 const KEEP = innerWidth < 700 ? 34 : 60;
 export function film(EYES) {
+  const index_ = fetch(new URL("assets/film3/index.json", import.meta.url)).then(r => r.json());
   let pinned = [];
   const blobs = new Map(), place = new Map(), ready = new Map(), busy = new Set();
-  const load = async name => {
-    const [index, data] = await Promise.all([fetch(new URL("assets/film2/index.json", import.meta.url)).then(r => r.json()), fetch(new URL(`assets/film2/${name}.bin`, import.meta.url)).then(r => r.ok ? r.arrayBuffer() : Promise.reject(`${name}: ${r.status}`))]);
-    let at = 0;
-    for (const [i, size, x, y, scale] of index[name]) { blobs.set(i, new Blob([new Uint8Array(data, at, size)], { type: "image/webp" })); place.set(i, [x, y, scale / 1e6]); at += size; }
+  // frames can be used one by one while the file is still arriving
+  const load = name => {
+    let first; const ready_ = new Promise((ok, no) => first = { ok, no });
+    const done = (async () => {
+      const [index, answer] = await Promise.all([index_, fetch(new URL(`assets/film3/${name}.bin`, import.meta.url))]);
+      if (!answer.ok) throw `${name}: ${answer.status}`;
+      const list = index[name], data = new Uint8Array(list.reduce((n, f) => n + f[1], 0)), from = answer.body.getReader();
+      let got = 0, at = 0, next = 0;
+      for (let part; !(part = await from.read()).done;) {
+        data.set(part.value, got); got += part.value.length;
+        for (; next < list.length && at + list[next][1] <= got; next++) {
+          const [i, size, x, y, scale] = list[next];
+          blobs.set(i, new Blob([data.subarray(at, at + size)], { type: "image/webp" })); place.set(i, [x, y, scale / 1e6]); at += size;
+          first.ok();
+        }
+      }
+    })();
+    done.catch(first.no);
+    return { first: ready_, done };
   };
   const decode = async i => {
     if (!blobs.has(i) || ready.has(i) || busy.has(i)) return;
@@ -25,8 +41,8 @@ export function film(EYES) {
   // still pictures are larger than the frames of the film
   const stills = new Map();
   const picture = async name => {
-    const index = await fetch(new URL("assets/film2/index.json", import.meta.url)).then(r => r.json()), [w, h, x, y, scale] = index[name];
-    const file = await fetch(new URL(`assets/film2/${name}.webp`, import.meta.url)); if (!file.ok) throw `${name}: ${file.status}`;
+    const [w, h, x, y, scale] = (await index_)[name];
+    const file = await fetch(new URL(`assets/film3/${name}.webp`, import.meta.url)); if (!file.ok) throw `${name}: ${file.status}`;
     const t = new T.Texture(await createImageBitmap(await file.blob(), { premultiplyAlpha: "premultiply", colorSpaceConversion: "none" }));
     t.colorSpace = T.NoColorSpace; t.flipY = false; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.needsUpdate = true;
     stills.set(name, { t, at: new T.Vector3(x, y, scale / 1e6), size: new T.Vector2(w, h) });

@@ -1,6 +1,6 @@
 """Turn a short film of me into the moving portrait on the website.
 
-    python tools/film.py my-film.mp4 --name film2
+    python tools/film.py my-film.mp4 --name film4
 
 It cuts me and my laptop out of every frame, follows my eyes so I stay steady while the camera moves,
 and packs the frames for the browser. It takes about ten minutes on a laptop without a graphics card.
@@ -37,8 +37,10 @@ SCREEN = {
     120: [(958, 331), (1016, 343), (939, 579), (895, 525)],
     139: [(928, 302), (974, 307), (905, 509), (873, 474)],
 }
+# The first frames in a file arrive first. Home begins with the pose I rest in, so a slow connection shows me at once.
+REST = [172, 171, 173, 170, 174, 175]
 SCENES = {
-    "home": list(range(128, 177)),
+    "home": REST + [i for i in range(128, 177) if i not in REST],
     "work": list(range(102, 128)) + list(range(177, 240)),
 }
 
