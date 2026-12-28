@@ -18,7 +18,6 @@ const SCENES = [
   { id: "wins", view: [.6, 1.12, .55, -.56] },
   { id: "more", view: [0, 1.5, .6, 0] },
   { id: "skills", view: [0, 1.5, .6, 0] },
-  { id: "resume", view: [0, 1.5, .6, 0] },
   { id: "about", view: [-.42, .92, .62, .6] },
   { id: "contact", view: [.12, .66, .72, .42] }
 ];
@@ -311,7 +310,7 @@ export async function start(canvas, { calm }) {
     shock(e.clientX / W, 1 - e.clientY / H, 1.3);
     if (++clicks % 3 === 0) { born = 0; wake = false; } // every third click breaks him apart
   });
-  const sections = SCENES.map(s => document.getElementById(s.id)), more = document.getElementById("more"), paper = document.getElementById("resume");
+  const sections = SCENES.map(s => document.getElementById(s.id)), more = document.getElementById("more"), skills = document.getElementById("skills");
   // Which scene, as a number: 1.5 is halfway from the second to the third. Long sections hold still until their last screen.
   const where = () => {
     const y = scrollY; let i = 0;
@@ -319,7 +318,7 @@ export async function start(canvas, { calm }) {
     if (i === sections.length - 1) return i;
     return i + clamp((y - (sections[i + 1].offsetTop - H)) / H);
   };
-  const covered = () => more.getBoundingClientRect().top <= 0 && paper.getBoundingClientRect().bottom >= H;
+  const covered = () => more.getBoundingClientRect().top <= 0 && skills.getBoundingClientRect().bottom >= H;
 
   const words = document.getElementById("rush"), lines = [...words.children];
   const title = document.getElementById("name"), letters = title.querySelector("h1"), light = document.getElementById("light");
@@ -364,7 +363,7 @@ export async function start(canvas, { calm }) {
     // camera
     let [az, h, y, x] = SCENES[i].view.map((v, j) => mix(v, SCENES[i + 1].view[j], f));
     if (!small && W / H < 1.5) { const grow = h * (1.5 / (W / H) - 1); h += grow; y += grow / 2; } // squarer window: step back so the name stays readable
-    if (small) { x = 0; h = 1.3; if (p > 8) h = mix(1.3, 1.05, clamp(p - 8)); }
+    if (small) { x = 0; h = 1.3; if (p > 7) h = mix(1.3, 1.05, clamp(p - 7)); }
     h *= Math.pow(.17 / h, dive); y = mix(y, EYES, dive); x *= 1 - dive;
     light.style.setProperty("--x", `${(50 + x * 36).toFixed(1)}%`);
     const D = h / 2 / Math.tan(FOV * Math.PI / 360) + dive * .1, el = .02 + sy * .03 * (1 - dive);
@@ -387,7 +386,7 @@ export async function start(canvas, { calm }) {
     U.mode.value.set(clamp(1 - near(1) - near(2) - near(3) - near(4)), near(1), near(2), near(3)); U.win.value = near(4);
 
     // light: flickers on, sweeps slowly, flares on a click
-    const on = born < 1 ? (Math.sin(born * 70) > -.35 + born ? .25 : 1) * born : 1, dim = small ? mix(1, .55, ease(clamp(p)) * (1 - clamp(p - 8))) : 1;
+    const on = born < 1 ? (Math.sin(born * 70) > -.35 + born ? .25 : 1) * born : 1, dim = small ? mix(1, .55, ease(clamp(p)) * (1 - clamp(p - 7))) : 1;
     lamps[0].position.x = -2.2 + .7 * Math.sin(time * .5); lamps[1].position.x = 2.2 + .7 * Math.sin(time * .43 + 1);
     for (const l of lamps) l.intensity = l.userData.power * (on + hit * 1.2) * dim;
     glow.material.uniforms.k.value = .3 + hit * .7 + gone * .5;

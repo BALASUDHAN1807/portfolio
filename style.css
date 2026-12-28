@@ -150,16 +150,8 @@ details h3{font-size:23px;margin-top:20px}
 #about>div{width:min(600px,100%)}
 #about h2{font-size:clamp(44px,5vw,78px)}
 #about p,#contact h2+p{margin-top:16px}
-/* resume */
-#resume{position:relative;background:var(--bg);padding:6vh var(--side) 16vh}
-#resume>h2{font-size:clamp(64px,13vw,210px);line-height:.9;color:var(--hot);margin-bottom:5vh}
-.part{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,60px);padding:38px 0;border-top:1px solid var(--line);transition:opacity .5s,translate .8s var(--out)}
-.part>h3{font-size:clamp(34px,3.8vw,58px);color:#fff}
-.part ul{display:grid;gap:30px}
-.part li{border-left:4px solid var(--hot);padding-left:22px}
-.part h4{margin:4px 0 2px;font:400 clamp(24px,2vw,31px)/1.15 var(--title)}
-.when{font:italic 700 20px/1 var(--act);color:var(--hot-text)}
-.js .part.away{opacity:0;translate:60px 0}
+ol{margin-top:26px;border-left:3px solid var(--hot);padding-left:20px;display:grid;gap:10px}
+ol b{font:400 21px/1 var(--title);margin-right:8px}
 #contact>div{width:min(600px,100%)}
 #contact h2{font-size:clamp(44px,4.8vw,72px)}
 form{margin-top:20px;display:grid;gap:14px}
@@ -241,7 +233,6 @@ form .go{margin-top:8px}
   #still{left:50%;height:62vh;bottom:18vh}
   .columns,.columns>li:nth-child(n+4) ul{grid-template-columns:minmax(0,1fr)}
   .columns>li,.columns>li:nth-child(n+4){grid-column:auto}
-  .part{grid-template-columns:minmax(0,1fr);gap:14px}
   form{background:#070506D9;margin-inline:-20px;padding:16px 20px}
   #contact{padding-top:40svh}
 }

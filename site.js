@@ -16,7 +16,7 @@ $("#puzzle").replaceWith(puzzle(calm));
 // ---------- arriving: headings close like two halves, numbers count up
 if (!calm) {
   document.documentElement.classList.add("js");
-  for (const h of $$(".scene h2, #more > h2, #skills > h2, #resume > h2")) {
+  for (const h of $$(".scene h2, #more > h2, #skills > h2")) {
     const text = h.textContent, half = document.createElement("span"), read = document.createElement("span");
     read.className = "sr"; read.textContent = text;
     half.className = "half"; half.setAttribute("aria-hidden", "true");
@@ -57,7 +57,7 @@ if (!calm) {
       settle(target, !isIntersecting);
     }
   }, { threshold: .12 });
-  $$(".scene:not(#top), #more > h2, #more li, #skills > h2, .columns > li, #resume > h2, .part").forEach(e => {
+  $$(".scene:not(#top), #more > h2, #more li, #skills > h2, .columns > li").forEach(e => {
     if (e.getBoundingClientRect().top > innerHeight * .9) e.classList.add("away");
     seen.observe(e);
   });
@@ -91,7 +91,7 @@ if (!calm) {
 
 // ---------- floating menu: its marker slides to the section on screen
 const dock = $("#dock"), mark = $("#dock i"), stops = $$("#dock a").map(a => [a, $(a.getAttribute("href"))]);
-stops.push([stops[1][0], $("#more")], [stops[4][0], $("#about")]); // "More work" belongs to Work, "About" to Resume
+stops.push([stops[1][0], $("#more")]); // "More work" belongs to Work
 stops.sort((a, b) => a[1].offsetTop - b[1].offsetTop);
 function follow() {
   const y = scrollY + innerHeight * .5;
