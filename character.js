@@ -1,6 +1,7 @@
-// The stage: Balasudhan's own photo, and the hooded character who takes over when he works.
+// The stage: the moving 3D portrait of Balasudhan, and the hooded character who takes over when he works.
 // The character is an original sculpt. One burning edge decides, dot by dot, which of the two you see.
 import * as T from "./vendor/three.module.min.js";
+import { film } from "./me.js";
 
 const V3 = T.Vector3, TAU = Math.PI * 2;
 const mix = (a, b, t) => a + (b - a) * t;
@@ -10,18 +11,18 @@ const step01 = (a, b, x) => ease(clamp((x - a) / (b - a)));
 
 const HOT = "#FF1631", HEAD = [0, .575, 0], EYES = HEAD[1] + .175, FOV = 28;
 // One entry for each section: camera turn, picture height (m), its middle (m), place across the screen (-1..1).
-// fly: he burns away and flies to the next section. me: the photo is showing.
+// fly: he burns away and flies to the next section. me: the portrait is showing. phone: height and place on small screens.
 const SCENES = [
   { id: "top", view: [0, 1.3, .65, -.17], fly: true, me: 1 },
-  { id: "about", view: [.1, 1.02, .6, -.56], me: 1 },
-  { id: "journey", view: [-.1, 1.2, .6, -.5], fly: true, me: 1 },
+  { id: "about", view: [0, 1.25, .72, -.66], me: 1, phone: [1.6, -.5] },
+  { id: "journey", view: [0, 1.25, .72, -.6], far: [0, 2.75, -.3, -.5], fly: true, me: 1, phone: [1.4, 0] },
   { id: "echogesture", view: [-.62, 1.12, .55, .56], fly: true },
   { id: "wafersense", view: [.66, 1.12, .55, -.56], fly: true },
   { id: "climatepred", view: [-.55, 1.12, .55, .56], fly: true },
   { id: "wins", view: [.6, 1.12, .55, -.56] },
   { id: "more", view: [0, 1.5, .6, 0] },
   { id: "skills", view: [0, 1.5, .6, 0] },
-  { id: "contact", view: [0, .98, .62, .46], me: 1 }
+  { id: "contact", view: [0, .42, .66, .5], me: 1, phone: [.8, 0] }
 ];
 const LAST = SCENES.length - 1;
 const PAINT = { hood: ["#34323a", .86], body: ["#34323a", .86], hand: ["#0c0c0e", .42], cords: ["#E3122D", .6], phones: ["#26262b", .3, .9] };
@@ -205,38 +206,30 @@ function makeDots(N, land) {
   return { points, u };
 }
 
-// ---------- the photo: a sheet with a little relief, lit red from both sides like the character
-const PX = .00104, SHEET = [660, 1180, 320, 167]; // metres per dot; the picture's size and the point between his eyes
-async function photo() {
-  const load = async (file, relief) => {
-    const t = await new T.TextureLoader().loadAsync(new URL(`assets/${file}.webp`, import.meta.url).href);
-    t.colorSpace = T.NoColorSpace; t.premultiplyAlpha = !relief; t.anisotropy = 4;
-    return t;
-  };
-  const [picture, relief] = await Promise.all([load("me"), load("me-relief", true)]), [w, h, cx, cy] = SHEET;
-  const g = new T.PlaneGeometry(w * PX, h * PX, 44, 78);
-  g.translate((w / 2 - cx) * PX, EYES - (h / 2 - cy) * PX, 0);
-  const u = { pic: { value: picture }, relief: { value: relief }, t: U.t, uMe: U.me, uHole: U.hole, uTall: U.tall, hot: U.hot, glitch: U.glitch, on: { value: 1 }, sweep: { value: new T.Vector2(1, 1) } };
+// ---------- the portrait: a sheet in the scene, lit red from both sides like the character
+function portrait() {
+  const reel = film(EYES), g = new T.PlaneGeometry(2.4, 2.6, 1, 1);
+  g.translate(0, EYES - .95, 0);
+  const u = { ...reel.u, t: U.t, uMe: U.me, uHole: U.hole, uTall: U.tall, hot: U.hot, glitch: U.glitch, on: { value: 1 }, sweep: { value: new T.Vector2(1, 1) } };
   const m = new T.Mesh(g, new T.ShaderMaterial({
     uniforms: u, transparent: true, premultipliedAlpha: true, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor,
-    vertexShader: `varying vec2 v;varying float y;uniform sampler2D relief;uniform float t;
-      void main(){v=uv;vec3 q=position;q.z+=texture2D(relief,uv).b*.17-.06;q.y+=.0022*sin(t*1.7)*smoothstep(.2,.7,uv.y);y=q.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(q,1.);}`,
-    fragmentShader: `varying vec2 v;varying float y;uniform sampler2D pic,relief;uniform float t,glitch,on;uniform vec2 sweep;uniform vec3 hot;${NOISE}${SIDE}
+    vertexShader: "varying vec2 w;void main(){w=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+    fragmentShader: `varying vec2 w;uniform float t,glitch,on;uniform vec2 sweep;uniform vec3 hot;${reel.glsl}${NOISE}${SIDE}
       void main(){
         float who=side(t);if(who>0.)discard;
-        float band=floor(v.y*34.+floor(t*18.)*3.7);
-        vec2 p=v+vec2(glitch*(fract(sin(band*91.7)*4375.)-.5)*.22*step(.55,fract(sin(band*17.3)*913.)),0.);
-        vec4 c=texture2D(pic,p);if(c.a<.03)discard;
-        vec3 n=texture2D(relief,p).xyz;float rim=smoothstep(.62,.2,n.z);n=n*2.-1.; // rim: only close to his outline, so the face keeps its own colour
-        c.rgb=mix(c.rgb*c.rgb*(3.-2.*c.rgb),c.rgb,.62)*on;                            // a touch of contrast
-        float left=pow(clamp(-n.x*.9+n.y*.25,0.,1.),2.4),right=pow(clamp(n.x*.9+n.y*.25,0.,1.),2.4);
-        c.rgb+=c.a*hot*rim*(left*sweep.x+right*sweep.y)*on*(.3+c.rgb*1.3);                // the red lamps behind him
-        c.rgb+=c.a*(hot*2.2+vec3(.6,.25,.1))*smoothstep(-.02,0.,who);                  // the burning edge
-        gl_FragColor=c*smoothstep(-.02,.2,y);
+        float band=floor(w.y*28.+floor(t*18.)*3.7);
+        vec2 p=w+vec2(glitch*(fract(sin(band*91.7)*4375.)-.5)*.2*step(.55,fract(sin(band*17.3)*913.)),0.);
+        vec4 c=me(p);if(c.a<.02)discard;
+        // how much empty space lies to each side: that is where the red lamps reach him
+        float near=.005,wide=.015,L=2.-me(p-vec2(near,-.003)).a-me(p-vec2(wide,-.008)).a,R=2.-me(p+vec2(near,.003)).a-me(p+vec2(wide,.008)).a;
+        c.rgb=min(c.rgb*1.12,vec3(c.a))*on;
+        c.rgb+=c.a*hot*(L*sweep.x+R*sweep.y)*on*(.17+c.rgb*.3);
+        c.rgb+=c.a*(hot*2.2+vec3(.6,.25,.1))*smoothstep(-.02,0.,who);
+        gl_FragColor=c;
       }`
   }));
   m.renderOrder = -1; m.frustumCulled = false;
-  return { m, u };
+  return { m, u, reel };
 }
 
 // ---------- light and air
@@ -312,7 +305,10 @@ export async function start(canvas, { calm }) {
   gl.toneMapping = T.ACESFilmicToneMapping;
   gl.shadowMap.enabled = !phone; gl.shadowMap.type = T.PCFSoftShadowMap;
 
-  const [shapes, land, me] = await Promise.all([sculpt(), outline(), photo()]);
+  const me = portrait(), reel = me.reel;
+  const [shapes, land] = await Promise.all([sculpt(), outline(), reel.load("me-home")]);
+  await reel.decode(130);
+  const later = Promise.all([reel.load("me-work"), reel.load("me-close")]).then(() => Promise.all([14, 15, 16, 17, 18, 104, 105, 106, 107].map(reel.decode))).catch(() => {}); // the rest comes while the first screen is being looked at
   const scene = new T.Scene(), body = new T.Group(), head = new T.Group(), cam = new T.PerspectiveCamera(FOV, 1, .03, 40);
   scene.environment = studio(gl);
   scene.add(body, me.m); body.add(head); head.position.set(...HEAD); head.rotation.order = "YXZ";
@@ -370,14 +366,14 @@ export async function start(canvas, { calm }) {
   const covered = () => more.getBoundingClientRect().top <= 0 && skills.getBoundingClientRect().bottom >= H;
 
   const words = document.getElementById("rush"), lines = [...words.children];
-  const title = document.getElementById("name"), letters = title.querySelector("h1"), light = document.getElementById("light");
+  const title = document.getElementById("name"), letters = title.querySelector("h1"), light = document.getElementById("light"), floor = document.getElementById("floor");
   const tmp = new V3(), dir = new V3();
   const place = (out, x, y, distance) => {
     tmp.set(x, y, .5).unproject(cam); dir.copy(tmp).sub(cam.position).normalize(); cam.getWorldDirection(tmp);
     out.copy(cam.position).addScaledVector(dir, distance / dir.dot(tmp));
   };
 
-  let time = 0, p = where(), born = 0, shown = 0, seen = false, az_ = 0, sx = 0, sy = 0, yaw = 0, pitch = 0, blink = 0, scene_ = Math.round(p), dive = 0, diveTo = 0, wake = false, passed = 0;
+  let time = 0, p = where(), born = 0, shown = 0, seen = false, az_ = 0, act = 0, played = 0, film_ = 130, sx = 0, sy = 0, yaw = 0, pitch = 0, blink = 0, scene_ = Math.round(p), dive = 0, diveTo = 0, wake = false, passed = 0;
   function frame(d) {
     if (!calm) time += d;
     U.t.value = time;
@@ -391,7 +387,7 @@ export async function start(canvas, { calm }) {
     title.style.transform = `translateY(${(-p * 34).toFixed(2)}vh) scale(${(1 + p * .12 + dive * .8).toFixed(3)})`;
     title.style.opacity = (clamp(1 - p * 1.5) * (1 - dive)).toFixed(3);
     letters.style.transform = `translate(${(-sx * 14).toFixed(1)}px,${(-sy * 8).toFixed(1)}px)`;
-    if (covered() && dive < .01) return;
+    if (covered() && dive < .01) { reel.warm(14); return; }
 
 
     // Between projects his body burns away, the visor flies across alone, and he grows back
@@ -406,13 +402,25 @@ export async function start(canvas, { calm }) {
       words.style.opacity = (gone * (1 - dive)).toFixed(3);
       if (name) lines.forEach(l => l.style.transform = `translateX(${(24 - raw * 128).toFixed(2)}vw) skewX(-12deg)`);
     }
-    U.body.value = Math.min(step01(.25, 1, born), 1 - gone);
-    // the photo: it burns in after the character has formed, and the hood comes back for the flights and the work
+    U.body.value = Math.min(step01(.25, 1, born), i === 2 && raw < .5 && !calm ? 0 : 1 - gone); // after the dial only the visor flies off
+    // the portrait: it burns in after the character has formed, and the hood comes back for the flights and the work
     const leave = SCENES[i].me ? 1 - step01(.02, .2, raw) : 0, come = SCENES[i + 1].me ? step01(i + 1 === LAST ? .5 : .8, .98, raw) : 0;
     const want = SCENES[i].me && SCENES[i + 1].me && !travels ? 1 : Math.max(leave, come);
     if (born >= 1) shown = Math.min(1, shown + d / (seen ? .7 : 1.5)); if (shown === 1) seen = true;
     real = calm ? +(want > .5) : want * ease(shown); U.me.value = dive > .3 ? Math.min(real, 1 - dive) : real; U.tall.value = gl.domElement.height;
-    me.m.visible = U.me.value > 0; me.m.rotation.y = az_ + sx * .16;
+    me.m.rotation.y = az_ + sx * .1;
+    // which frame of the film: played on Home and at Contact, moved by the scroll wheel in between
+    const about = sections[1], dial = sections[2], room = Math.max(1, dial.offsetHeight - H), stay = clamp((scrollY - dial.offsetTop) / room);
+    const part = p < .5 ? 0 : p < 2.6 ? 1 : 2;
+    if (part !== act) { act = part; played = 0; }
+    if (part === 0) reel.warm(104); if (part === 1 && p < 1.6) reel.warm(130);
+    if (real > .1 || calm) played += d;
+    let goal;
+    if (part === 0) goal = calm ? 172 : played < 1.85 ? Math.min(171, 130 + played * 23) : 172 + 1.6 * Math.sin((played - 1.85) * 1.1);
+    else if (part === 1) goal = scrollY < dial.offsetTop ? mix(104, 142, clamp((scrollY - about.offsetTop + H * .25) / (dial.offsetTop - about.offsetTop + H * .25))) : mix(142, W < 700 ? 178 : 238, stay);
+    else goal = calm ? 52 : Math.min(52, 14 + Math.max(0, played - .35) * 20);
+    film_ = calm || part !== 1 || Math.abs(goal - film_) > 60 ? goal : film_ + (goal - film_) * (1 - Math.exp(-d * 9));
+    me.m.visible = reel.show(film_) && U.me.value > 0;
     // a hole that follows the pointer: the character looks out of it
     burst *= Math.exp(-d * 1.5); near_ += ((over && moved && real > .9 ? 1 : 0) - near_) * k;
     const wide_ = Math.max(near_ * .15, burst > .02 ? .95 * Math.sin(Math.min(1, burst * 1.15) * Math.PI) ** .7 : 0), blend = burst > .05 ? Math.min(1, burst * 2) : 0;
@@ -420,11 +428,15 @@ export async function start(canvas, { calm }) {
     U.hit.value = hit; U.glitch.value = calm ? 0 : Math.min(1.2, jolt * jolt + dive * .5 + gone * .1) * .8;
 
     // camera
-    let [az, h, y, x] = SCENES[i].view.map((v, j) => mix(v, SCENES[i + 1].view[j], f));
+    const far = SCENES[2].far, seat = n => n === 2 ? SCENES[2].view.map((v, j) => mix(v, far[j], ease(stay))) : SCENES[n].view, from = seat(i), to = seat(i + 1);
+    let [az, h, y, x] = from.map((v, j) => mix(v, to[j], f));
     if (!small && W / H < 1.5) { const grow = h * (1.5 / (W / H) - 1); h += grow; y += grow / 2; } // squarer window: step back so the name stays readable
-    if (small) { x = 0; h = 1.3; if (p > LAST - 1) h = mix(1.3, 1.05, clamp(p - LAST + 1)); }
+    if (small) { const a = SCENES[i].phone || [1.3, 0], b = SCENES[i + 1].phone || [1.3, 0]; h = mix(a[0], b[0], f); x = mix(a[1], b[1], f); }
+    else if (p > LAST - 1) y = mix(y, .872 - h / 2, clamp(p - LAST + 1)); // the close-up: his hair meets the top of the screen
+    U.hole.value.z *= (1 - step01(1.45, 1.9, h)) * step01(.6, .95, small ? 1 : h); // not in the close-up, not from far away
     h *= Math.pow(.17 / h, dive); y = mix(y, EYES, dive); x *= 1 - dive;
     light.style.setProperty("--x", `${(50 + x * 36).toFixed(1)}%`);
+    floor.style.opacity = small ? 1 : (1 - .75 * step01(1.6, 2.6, h)).toFixed(2);
     const D = h / 2 / Math.tan(FOV * Math.PI / 360) + dive * .1, el = .02 + sy * .03 * (1 - dive);
     az_ = az; az += sx * .07;
     cam.position.set(Math.sin(az) * D * Math.cos(el), y + D * Math.sin(el), Math.cos(az) * D * Math.cos(el));
@@ -496,8 +508,8 @@ export async function start(canvas, { calm }) {
   const api = {
     hidden: covered,
     dive: v => { diveTo = v; if (v) jolt = 1; },
-    arrive: () => { p = where(); scene_ = Math.round(p); dive = 1; jolt = 1; born = 0; wake = false; shown = 0; passed = half(p); },
-    me: () => U.me.value, skip: () => { born = 1; shown = 1; seen = true; wake = true; }, frame, hold: false, finish: () => gl.getContext().finish()
+    arrive: () => { p = where(); scene_ = Math.round(p); dive = 1; jolt = 1; born = 0; wake = false; shown = 0; act = -1; passed = half(p); },
+    me: () => U.me.value, at: () => film_, later, skip: () => { born = 1; shown = 1; seen = true; wake = true; played = 3; }, frame, hold: false, finish: () => gl.getContext().finish()
   };
   window.boss = api;
   requestAnimationFrame(loop);

@@ -195,7 +195,7 @@ clock(); setInterval(clock, 10000);
 // ---------- loading: a real percentage, and never longer than four seconds
 const root = document.documentElement, big = $("#cut em");
 async function fetchAll() {
-  const files = [["vendor/three.module.min.js", 690], ["assets/character.bin", 1094], ["assets/me.webp", 61], ["assets/me-relief.webp", 7]];
+  const files = [["vendor/three.module.min.js", 690], ["assets/character.bin", 1094], ["me.js", 5], ["assets/me-home.bin", 978]];
   const total = files.reduce((n, f) => n + f[1], 0) * 1000; let got = 0;
   await Promise.all(files.map(async ([file]) => {
     const from = (await fetch(file)).body.getReader();
@@ -213,7 +213,7 @@ async function curtain(work) {
   big.textContent = "";
 }
 
-// ---------- the 3D picture. Without it, the photo alone stands there
+// ---------- the 3D picture. Without it, a still picture stands there
 async function character() {
   try {
     if (navigator.connection?.saveData) throw "data saver is on";
@@ -223,8 +223,8 @@ async function character() {
     if (!calm) $(".hint").hidden = false;
     if (!calm && matchMedia("(hover:hover)").matches) $(".hint").textContent = "Move over me. There's someone underneath.";
   } catch (why) {
-    console.info("Showing the photo alone:", why);
-    $("#stage").hidden = true; $("#still").src = "assets/me.webp"; $("#still").hidden = false;
+    console.info("Showing the still picture:", why);
+    $("#stage").hidden = true; $("#still").src = "assets/me-still.webp"; $("#still").hidden = false;
     addEventListener("scroll", () => {
       $("#still").style.opacity = Math.max(0, 1 - scrollY / innerHeight * 1.6);
       $("#name").style.opacity = Math.max(0, 1 - scrollY / innerHeight * 1.5);
