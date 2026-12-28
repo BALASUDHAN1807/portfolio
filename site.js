@@ -91,7 +91,7 @@ if (!calm) {
 
 // ---------- floating menu: its marker slides to the section on screen
 const dock = $("#dock"), mark = $("#dock i"), stops = $$("#dock a").map(a => [a, $(a.getAttribute("href"))]);
-stops.push([stops[1][0], $("#more")]); // "More work" belongs to Work
+stops.push([stops.find(([, s]) => s.id === "echogesture")[0], $("#more")]); // "More work" belongs to Work
 stops.sort((a, b) => a[1].offsetTop - b[1].offsetTop);
 function follow() {
   const y = scrollY + innerHeight * .5;

@@ -70,7 +70,7 @@ main{position:relative;z-index:4}
 .lead{font:400 clamp(28px,2.6vw,38px)/1.12 var(--title);margin-bottom:10px;text-wrap:balance}
 .hint{margin-top:16px;font:italic 700 20px/1 var(--act);color:var(--hot-text)}
 h2{font-size:clamp(50px,6.4vw,100px)}
-#wins h2{font-size:clamp(46px,5.2vw,82px)}
+#wins h2{font-size:clamp(44px,4.5vw,74px)}
 .also b{font:italic 700 20px/1 var(--act);color:var(--hot-text)}
 .work p{margin-top:14px}
 .work .num{font:400 clamp(72px,8.6vw,132px)/1 var(--title);color:var(--hot-text);margin-top:16px;font-variant-numeric:tabular-nums}

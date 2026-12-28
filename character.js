@@ -12,13 +12,13 @@ const HOT = "#FF1631", HEAD = [0, .575, 0], EYES = HEAD[1] + .175, FOV = 28;
 // One entry for each section: camera turn, picture height (m), its middle (m), place across the screen (-1..1)
 const SCENES = [
   { id: "top", view: [0, 1.3, .65, -.17] },
+  { id: "about", view: [.42, .92, .62, -.6] },
   { id: "echogesture", view: [-.62, 1.12, .55, .56] },
   { id: "wafersense", view: [.66, 1.12, .55, -.56] },
   { id: "climatepred", view: [-.55, 1.12, .55, .56] },
   { id: "wins", view: [.6, 1.12, .55, -.56] },
   { id: "more", view: [0, 1.5, .6, 0] },
   { id: "skills", view: [0, 1.5, .6, 0] },
-  { id: "about", view: [-.42, .92, .62, .6] },
   { id: "contact", view: [.12, .66, .72, .42] }
 ];
 const PAINT = { hood: ["#34323a", .86], body: ["#34323a", .86], hand: ["#0c0c0e", .42], cords: ["#E3122D", .6], phones: ["#26262b", .3, .9] };
@@ -345,11 +345,11 @@ export async function start(canvas, { calm }) {
     if (covered() && dive < .01) return;
 
     // Between projects his body burns away, the visor flies across alone, and he grows back
-    const small = W < 700, i = Math.min(SCENES.length - 2, Math.floor(p)), raw = p - i, f = ease(raw), travels = i < 4 && !calm;
+    const small = W < 700, i = Math.min(SCENES.length - 2, Math.floor(p)), raw = p - i, f = ease(raw), travels = i < 5 && !calm;
     const gone = travels ? 1 - step01(.12, .8, Math.abs(raw - .5) * 2) : 0;
     if (!calm) {
       if (born > .42 && !wake) { wake = true; shock(.5 - .085 * (p < .5 && W >= 700), .6, 1.2); }
-      const half = i < 4 && raw > .5 ? i + 1 : i; // he forms again: another wave
+      const half = i < 5 && raw > .5 ? i + 1 : i; // he forms again: another wave
       if (half !== passed) { passed = half; if (travels) shock(.5, .55, 1.5); }
       // the next project's name storms past behind the visor
       const name = travels && gone > .01 ? sections[i + 1].dataset.word : "";
@@ -382,7 +382,7 @@ export async function start(canvas, { calm }) {
     head.position.y = HEAD[1] + gone * .06 * Math.sin(raw * TAU);
     blink -= d; if (blink < -.16) blink = 2 + Math.random() * 3.5;
     U.open.value = (blink < 0 && !calm ? .12 : 1) * (1 + hit * .9); U.tilt.value = .23 + .09 * Math.sin(time * .4) - hit * .12;
-    const near = n => clamp(1 - Math.abs(p - n) * 2.4);
+    const show = Math.max(0, p - 1), near = n => clamp(1 - Math.abs(show - n) * 2.4); // the projects start after About
     U.mode.value.set(clamp(1 - near(1) - near(2) - near(3) - near(4)), near(1), near(2), near(3)); U.win.value = near(4);
 
     // light: flickers on, sweeps slowly, flares on a click
@@ -394,7 +394,7 @@ export async function start(canvas, { calm }) {
     // the dots stand in front of him, beside the words
     const front = D * .72, u = dots.u;
     place(u.at.value[0], small ? 0 : .14, small ? .3 : 0, front); place(u.at.value[1], small ? 0 : -.3, small ? .3 : 0, front);
-    u.face.value.setFromMatrix4(cam.matrixWorld); u.p.value = p;
+    u.face.value.setFromMatrix4(cam.matrixWorld); u.p.value = show;
     u.size.value = front * Math.tan(FOV * Math.PI / 360) * 2 * (small ? .078 : .15 * Math.min(1, W / H / 1.5));
     u.px.value = gl.getPixelRatio() * H / 760 * D / 2.4 * (small ? .8 : Math.min(1, W / H / 1.5));
     dots.points.visible = dive < .6;
@@ -434,7 +434,7 @@ export async function start(canvas, { calm }) {
   const api = {
     hidden: covered,
     dive: v => { diveTo = v; if (v) jolt = 1; },
-    arrive: () => { p = where(); scene_ = Math.round(p); dive = 1; jolt = 1; born = 0; wake = false; passed = Math.min(4, scene_); },
+    arrive: () => { p = where(); scene_ = Math.round(p); dive = 1; jolt = 1; born = 0; wake = false; passed = Math.min(5, scene_); },
     frame, hold: false, finish: () => gl.getContext().finish()
   };
   window.boss = api;
