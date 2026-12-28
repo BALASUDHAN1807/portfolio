@@ -2,7 +2,7 @@
 
 My personal website: nine projects, led by a 3D character who watches you, reacts to clicks and builds each project out of dots.
 
-**Live:** https://balasudhan-portfolio.vercel.app
+**Live:** https://portfolio-balasudhan.vercel.app
 
 ![The first screen: my name in crimson behind a hooded character with a glowing visor](assets/share.jpg)
 
