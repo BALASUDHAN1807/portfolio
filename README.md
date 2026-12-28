@@ -15,6 +15,7 @@ Recruiters give a portfolio about a minute. This one shows who I am and what I b
 - **Scroll:** the character burns away, only his visor flies across, and he forms again beside the next project
 - **Dots:** 18,000 points become a hand, a chip, a map of Tamil Nadu and a trophy
 - **Menu:** the camera dives into his visor and comes out in the next section
+- **Write to me:** the contact page prepares your message for LinkedIn or email. Nothing is stored
 - **Play:** the 8 Puzzle card is a working puzzle that A* can solve in front of you
 - **Click him.** Three times, if you dare
 - **Works for everyone:** without 3D, with reduced motion or on a slow phone, the full content is still there

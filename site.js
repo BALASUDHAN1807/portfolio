@@ -16,7 +16,7 @@ $("#puzzle").replaceWith(puzzle(calm));
 // ---------- arriving: headings close like two halves, numbers count up
 if (!calm) {
   document.documentElement.classList.add("js");
-  for (const h of $$(".scene h2, #more > h2")) {
+  for (const h of $$(".scene h2, #more > h2, #skills > h2, #resume > h2")) {
     const text = h.textContent, half = document.createElement("span"), read = document.createElement("span");
     read.className = "sr"; read.textContent = text;
     half.className = "half"; half.setAttribute("aria-hidden", "true");
@@ -57,7 +57,7 @@ if (!calm) {
       settle(target, !isIntersecting);
     }
   }, { threshold: .12 });
-  $$(".scene:not(#top), #more > h2, #more li").forEach(e => {
+  $$(".scene:not(#top), #more > h2, #more li, #skills > h2, .columns > li, #resume > h2, .part").forEach(e => {
     if (e.getBoundingClientRect().top > innerHeight * .9) e.classList.add("away");
     seen.observe(e);
   });
@@ -91,6 +91,8 @@ if (!calm) {
 
 // ---------- floating menu: its marker slides to the section on screen
 const dock = $("#dock"), mark = $("#dock i"), stops = $$("#dock a").map(a => [a, $(a.getAttribute("href"))]);
+stops.push([stops[1][0], $("#more")], [stops[4][0], $("#about")]); // "More work" belongs to Work, "About" to Resume
+stops.sort((a, b) => a[1].offsetTop - b[1].offsetTop);
 function follow() {
   const y = scrollY + innerHeight * .5;
   const [a] = stops.filter(([, s]) => s.offsetTop <= y).at(-1) || stops[0];
@@ -154,17 +156,31 @@ document.addEventListener("click", e => {
 });
 addEventListener("popstate", () => jump(location.hash.slice(1) || "top", false));
 
-// ---------- email: shown only when email.txt holds an address
+// ---------- contact: the message goes out through the visitor's own LinkedIn or email. Nothing is stored here
+const form = $("#write"), said = $("#sent");
+let address = "";
+form.hidden = false;
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const data = new FormData(form), topic = data.get("topic"), name = data.get("name").trim(), text = data.get("message").trim();
+  if (!name || !text) { said.textContent = "Please add your name and a message."; return; }
+  const letter = `Hi Balasudhan,\n\nI'm writing about ${topic}.\n\n${text}\n\n${name}`;
+  if (e.submitter?.value === "mail" && address) {
+    location.href = `mailto:${address}?subject=${encodeURIComponent(`About ${topic}, from ${name}`)}&body=${encodeURIComponent(letter)}`;
+    said.textContent = "Your email app should open with the message ready.";
+    return;
+  }
+  const page = "https://www.linkedin.com/in/rbalasudhan";
+  try { await navigator.clipboard.writeText(letter); said.textContent = "Copied. Paste it into a LinkedIn message."; }
+  catch { said.textContent = "Couldn't copy it. Select your message and copy it by hand."; }
+  open(page, "_blank", "noopener");
+});
+// The email buttons appear only when email.txt holds an address
 fetch("email.txt").then(r => r.ok ? r.text() : "").then(text => {
-  const address = text.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) return;
-  const line = $(".mail"), link = line.firstElementChild, copy = $("#copy");
-  link.textContent = address; link.href = `mailto:${address}`; line.hidden = copy.hidden = false;
-  copy.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(address); copy.textContent = "Copied"; }
-    catch { copy.textContent = "Copy it from above"; }
-    setTimeout(() => copy.textContent = "Copy email", 2200);
-  });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text.trim())) return;
+  address = text.trim();
+  const link = $("#address"); link.textContent = address; link.href = `mailto:${address}`;
+  link.hidden = $("#mail").hidden = false;
 }).catch(() => {});
 
 // ---------- the character comes last, so words never wait for him
