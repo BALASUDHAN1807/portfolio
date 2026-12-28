@@ -16,16 +16,18 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="boot.js"></script>
 <script type="module" src="site.js"></script>
 </head>
 <body>
 <a class="skip" href="#echogesture">Skip to the work</a>
 
-<!-- Fixed layers, back to front: red light, name, passing words, character, floor shadow -->
+<!-- Fixed layers, back to front: red light, name, year dial, passing words, photo and character, floor shadow -->
 <div id="light" aria-hidden="true"></div>
 <div id="name"><h1><span class="sr">Balasudhan R</span><span class="letters" aria-hidden="true"><i>B</i><i>A</i><i>L</i><i class="gap">A</i><i>S</i><i>U</i><i>D</i><i>H</i><i>A</i><i>N</i></span></h1></div>
+<svg id="dial" viewBox="-300 -300 600 600" aria-hidden="true"></svg>
 <div id="rush" aria-hidden="true"><p></p></div>
-<img id="still" alt="" width="900" height="840" hidden>
+<img id="still" alt="Balasudhan R" width="660" height="1180" hidden>
 <canvas id="stage" aria-hidden="true"></canvas>
 <div id="floor" aria-hidden="true"></div>
 
@@ -36,45 +38,54 @@
 <section id="top" class="scene">
   <dl class="proof">
     <dt>9</dt><dd>projects you can open right now</dd>
-    <dt>84.1%</dt><dd>of signs read correctly by EchoGesture</dd>
+    <dt>84.1%</dt><dd>of American signs read correctly by EchoGesture</dd>
     <dt>1</dt><dd>hackathon award, among 30+ teams</dd>
   </dl>
   <div>
     <p class="lead">I build AI that has to prove itself.</p>
     <p class="soft">Computer science at SRM, class of 2028. Open to internships.</p>
     <div class="go"><a href="#echogesture">See the work</a><a href="#contact">Contact</a></div>
-    <p class="hint" hidden>Go on, click him.</p>
+    <p class="hint" hidden>Touch me. There's someone underneath.</p>
   </div>
 </section>
 
-<section id="about" class="scene right" data-word="About">
-  <div>
+<section id="about" class="scene right long" data-word="About">
+  <div class="pin"><div>
     <h2>A project nobody can open is only a draft.</h2>
     <p>So I finish things. I pick a problem that annoys me, build something that solves it, measure it honestly, and put it where people can use it.</p>
-    <p>I'm an AI and machine learning engineer in the making. I've shipped a quality-control system for chips and a sign-language model that fits in 1.7 MB, and both run live on the web.</p>
+    <p>I'm an AI and machine learning engineer in the making. I've shipped a quality-control system for chips and a sign-language coach that runs inside the browser. Right now I'm looking for lung disease in CT scans.</p>
+    <p>That's me. When the work starts, the hood goes up.</p>
+  </div></div>
+</section>
+
+<section id="journey" class="scene right long">
+  <div class="pin"><div>
+    <h2 class="sr">Journey</h2>
     <ol>
-      <li><b>2026</b> Winter research intern, Machine Vision Intelligence Lab, SRM: lung CT scans</li>
-      <li><b>2026</b> Full-stack (MERN) intern, Tamizhan Skills</li>
-      <li><b>2026</b> Best Implementation Award, Iridescence 1.0</li>
-      <li><b>2024</b> B.Tech in Computer Science, SRM Kattankulathur, 8.34 CGPA so far. NPTEL certified in Java</li>
+      <li data-at="2024.5"><b>2024</b><h3>Started computer science</h3><p>B.Tech at SRM Institute of Science and Technology, Kattankulathur. CGPA 8.34 out of 10 so far.</p></li>
+      <li data-at="2026.45"><b>2026</b><h3>Full-stack intern</h3><p>Tamizhan Skills, RISE program. Training and project work with MongoDB, Express, React and Node.js.</p></li>
+      <li data-at="2026.7"><b>Sep 2026</b><h3>Best Implementation Award</h3><p>Iridescence 1.0, 36 hours, more than 30 teams. We built CAREER//ZERO.</p></li>
+      <li data-at="2026.96"><b>Dec 2026</b><h3>Winter research intern</h3><p>Machine Vision Intelligence Lab, SRM. Finding lung disease in CT scans with deep learning, in a team of two.</p></li>
+      <li data-at="2028.4"><b>2028</b><h3>Graduating</h3><p>Before then I want an internship where something real has to be built.</p></li>
     </ol>
-  </div>
+  </div></div>
 </section>
 
 <section id="echogesture" class="scene work" data-word="Sign">
   <div>
     <h2>EchoGesture</h2>
-    <p>Watches you sign a word in American Sign Language and tells you if you got it right. The video never leaves your device.</p>
+    <p>Watches you sign a word in American or Indian Sign Language and tells you if you got it right. The video never leaves your device.</p>
     <p class="num" data-n="84.1">84.1%</p>
-    <p class="soft">of 258 real test videos read correctly, 100 words</p>
+    <p class="soft">of 258 real test videos read correctly, 100 American words</p>
     <div class="go"><a href="https://echogesture.vercel.app">Live demo</a><a href="https://github.com/BALASUDHAN1807/echogesture">Code</a></div>
     <details>
       <summary>How it was built</summary>
       <img src="assets/shots/echogesture.webp" alt="EchoGesture confirming the sign for Help, with a drawing of the hands' path" width="1120" height="700" loading="lazy">
       <h3>Problem</h3><p>People who learn sign language mostly practise alone. Nobody tells them if a sign was right.</p>
-      <h3>Solution</h3><p>MediaPipe turns each camera picture into body and hand points. A small network, trained from scratch, reads those points and names the word. The model is 1.7 MB, so it runs in the browser, even offline.</p>
-      <h3>Hard part</h3><p>The browser had to give the same answers as the Python model, so the app was checked on the same 258 test videos.</p>
-      <h3>Limits</h3><p>It knows single words, not sentences, and not yet Indian Sign Language. When it isn't sure, it says so.</p>
+      <h3>Solution</h3><p>MediaPipe turns each camera picture into body and hand points. A small network, trained from scratch, reads those points and names the word. The American model is 1.7 MB and the Indian one 1.4 MB, so they run in the browser, even offline.</p>
+      <h3>Hard part</h3><p>The browser had to give the same answers as the Python model, so the app was checked on the same test videos.</p>
+      <h3>Indian Sign Language</h3><p>151 words. 91% of 498 test videos were read correctly, but the same few signers are probably in the training videos too, so expect less for new people.</p>
+      <h3>Limits</h3><p>It knows single words, not sentences, and no Indian Sign Language teacher has checked the words yet. When it isn't sure, it says so.</p>
       <p class="tools">Python, PyTorch, ONNX, MediaPipe, JavaScript</p>
     </details>
   </div>
@@ -131,34 +142,36 @@
 </section>
 
 <section id="more" data-word="More">
-  <h2>More work</h2>
+  <div class="door"><div class="hold">
+    <h2><span>More</span> <span>work</span></h2>
+  </div></div>
   <ul>
-    <li>
+    <li id="kdbank">
       <div><h3>KDBank</h3><p>An online bank with accounts, transfers, statements and a staff desk. The same money can't be spent twice at once, and a double click can't pay twice. No real money.</p><p class="tools">Java 17, Servlets, JSP, MySQL, Postgres</p>
       <p class="links"><a href="https://kdbank-demo.vercel.app">Live demo<span class="sr"> of KDBank</span></a><a href="https://github.com/BALASUDHAN1807/onlinebanking">Code<span class="sr"> of KDBank</span></a></p></div>
       <img src="assets/shots/kdbank.webp" alt="KDBank dashboard with sample accounts and a transfer form" width="1120" height="700" loading="lazy">
     </li>
-    <li>
+    <li id="careerzero">
       <div><h3>CAREER//ZERO</h3><p>The hackathon winner, since rebuilt as a full game in Python. It learns which skills you are weak in, brings back what you are forgetting, and ends with a three-round mock interview.</p><p class="tools">Python, Pygame</p>
       <p class="links"><a href="https://balasudhan1807.github.io/CAREER-ZERO/">Play it<span class="sr">: CAREER//ZERO</span></a><a href="https://github.com/BALASUDHAN1807/CAREER-ZERO">Code<span class="sr"> of CAREER//ZERO</span></a></p></div>
       <img src="assets/shots/careerzero.webp" alt="A boss battle in CAREER//ZERO" width="1120" height="700" loading="lazy">
     </li>
-    <li>
+    <li id="campusflow">
       <div><h3>CampusFlow</h3><p>A queue for college service desks. In class when your number is called? Your place is held for a while, but one absent student can never block the whole line.</p><p class="tools">Python, Flask, PostgreSQL</p>
       <p class="links"><a href="https://campusflow-fawn.vercel.app">Live demo<span class="sr"> of CampusFlow</span></a><a href="https://github.com/BALASUDHAN1807/Campusflow">Code<span class="sr"> of CampusFlow</span></a></p></div>
       <img src="assets/shots/campusflow.webp" alt="CampusFlow start page" width="1120" height="700" loading="lazy">
     </li>
-    <li>
+    <li id="airguardtn">
       <div><h3>AirGuard TN</h3><p>Air quality now and for the next 24 hours in all 38 districts of Tamil Nadu, with health advice and alerts in English and Tamil.</p><p class="tools">Python, Flask, Open-Meteo data</p>
       <p class="links"><a href="https://airguard-sy6i.onrender.com">Live demo<span class="sr"> of AirGuard TN</span></a><a href="https://github.com/BALASUDHAN1807/airguard">Code<span class="sr"> of AirGuard TN</span></a></p><p class="wake">The first visit can take a minute.</p></div>
       <img src="assets/shots/airguard.webp" alt="AirGuard TN showing the air quality of each district" width="1120" height="700" loading="lazy">
     </li>
-    <li>
+    <li id="smarthealthai">
       <div><h3>SmartHealth AI</h3><p>Describe your symptoms and see how urgent they look. Safety rules check every AI answer, so chest pain is never called routine. It is not a diagnosis.</p><p class="tools">Python, Flask, Groq</p>
       <p class="links"><a href="https://smart-health-ai-t1l2.onrender.com">Live demo<span class="sr"> of SmartHealth AI</span></a><a href="https://github.com/BALASUDHAN1807/smart_health_ai">Code<span class="sr"> of SmartHealth AI</span></a></p><p class="wake">The first visit can take a minute.</p></div>
       <img src="assets/shots/smarthealth.webp" alt="SmartHealth AI start page" width="1120" height="700" loading="lazy">
     </li>
-    <li>
+    <li id="8puzzlesolver">
       <div><h3>8 Puzzle Solver</h3><p>Watch three search methods solve the same puzzle. BFS looks almost everywhere. A* goes nearly straight to the answer, and the counter shows the difference.</p><p class="tools">Python, Flask, JavaScript</p>
       <p class="links"><a href="https://8-puzzle-game-nu.vercel.app">Live demo<span class="sr"> of 8 Puzzle Solver</span></a><a href="https://github.com/BALASUDHAN1807/8-puzzle-game">Code<span class="sr"> of 8 Puzzle Solver</span></a></p></div>
       <img id="puzzle" src="assets/shots/puzzle.webp" alt="8 Puzzle Solver with a shuffled board and three algorithms" width="1120" height="700" loading="lazy">
@@ -169,6 +182,7 @@
 <section id="skills" data-word="Skills">
   <h2>Skills</h2>
   <p>Each one with the work that proves it.</p>
+  <div class="pit" aria-hidden="true"></div>
   <ul class="columns">
     <li><h3>Languages</h3><ul>
       <li><b>Python</b>8 of the 9 projects here</li>
@@ -195,7 +209,7 @@
       <li><b>React, Node.js, Express</b>MERN internship, hackathon build</li>
       <li><b>MongoDB</b>MERN internship, hackathon build</li>
       <li><b>PostgreSQL, MySQL</b>CampusFlow, KDBank</li>
-      <li><b>Three.js</b>The character on this page</li>
+      <li><b>Three.js</b>The 3D on this page</li>
     </ul></li>
     <li><h3>Tools and deployment</h3><ul>
       <li><b>Git, GitHub</b>Every project</li>
@@ -209,7 +223,7 @@
 <section id="contact" class="scene" data-word="Talk">
   <div>
     <h2>Got something hard?</h2>
-    <p>Send it to me. I'm looking for internships and research where something real has to be built.</p>
+    <p>Send it to me. I'm looking for internships and research where something real has to be built. <span id="clock"></span></p>
     <form id="write" hidden>
       <fieldset><legend>What is it about?</legend>
         <label><input type="radio" name="topic" value="an internship" checked><span>Internship</span></label>
@@ -229,6 +243,6 @@
 </main>
 
 <!-- The curtain for menu jumps -->
-<div id="cut" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
+<div id="cut" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b><em></em></div>
 </body>
 </html>

@@ -33,7 +33,7 @@ section:focus{outline:0}
 .soft,.wake,.tools{color:var(--soft)}
 
 /* ---------- fixed layers */
-#light,#name,#rush,#stage,#floor,#still{position:fixed;inset:0;pointer-events:none}
+#light,#name,#rush,#stage,#floor,#still,#dial{position:fixed;inset:0;pointer-events:none}
 #light{inset:-20%;background:radial-gradient(38% 46% at var(--x,42%) 52%,#8E0A1CCC,#4A0610AA 45%,transparent 75%);animation:pulse 5.5s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.7}}
 #name{z-index:1;display:grid;place-items:center;padding-bottom:30vh;white-space:nowrap}
@@ -44,7 +44,15 @@ h1 .gap{margin-right:.56em}
 #rush{z-index:1;display:grid;align-content:center;overflow:hidden;opacity:0}
 #rush p{font:400 62vh/.92 var(--title);white-space:nowrap;width:max-content;color:#57091A;will-change:transform}
 #stage{width:100%;height:100%;z-index:2}
-#still{z-index:2;inset:auto auto 0 41.5%;translate:-50% 0;height:86vh;width:auto;max-width:none}
+#still{z-index:2;inset:auto auto -22vh 41.5%;translate:-50% 0;height:122vh;width:auto;max-width:none}
+/* the year dial glows behind him */
+#dial{z-index:1;inset:46vh auto auto 25%;width:min(92vh,41vw);height:min(92vh,41vw);translate:-50% -50%;opacity:0;overflow:visible}
+#dial path,#dial line{fill:none;stroke:#ffffff52;stroke-width:3}
+#dial .track{stroke:#ffffff24;stroke-width:10}
+#dial .year{stroke:#fff;stroke-width:4}
+#dial .done{stroke:var(--hot);stroke-width:10;filter:drop-shadow(0 0 14px #FF1631)}
+#dial .hand{fill:#fff;stroke:none}
+#dial text{fill:#fff;font:400 26px/1 var(--title);text-anchor:middle}
 #floor{z-index:3;background:linear-gradient(transparent 66%,var(--bg) 97%)}
 
 /* ---------- top bar */
@@ -62,6 +70,10 @@ main{position:relative;z-index:4}
 .scene{min-height:100vh;min-height:100svh;padding:88px var(--side) 96px;display:flex;flex-direction:column;justify-content:center}
 .scene>div{width:min(480px,100%)}
 .right{align-items:flex-end}
+/* long scenes: the text stays put while the page scrolls */
+.long{display:block;padding:0}
+.long>.pin{width:100%;min-height:100svh;padding:88px var(--side) 96px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end}
+.long>.pin>div{width:min(600px,100%)}
 #top{justify-content:flex-end;align-items:flex-end;padding-bottom:11vh;position:relative}
 #top>div{width:min(390px,100%)}
 .proof{position:absolute;left:var(--side);bottom:11vh;width:15vw;display:grid;grid-template-columns:minmax(0,1fr)}
@@ -105,8 +117,29 @@ details h3{font-size:23px;margin-top:20px}
 .work details .tools,.tools{font-size:16px;margin-top:18px}
 
 /* ---------- more work: covers the character */
-#more{background:var(--bg);padding:14vh var(--side) 12vh;position:relative}
-#more>h2{font-size:clamp(64px,13vw,210px);line-height:.9;color:var(--hot)}
+#more{background:var(--bg);padding:0 var(--side) 12vh;position:relative}
+#more h2{font-size:clamp(64px,13vw,210px);line-height:.9;color:var(--hot);padding-top:14vh}
+/* the door, and the room of screens behind it */
+.door.live{height:480svh;margin-inline:calc(var(--side)*-1)}
+.live>.hold{position:sticky;top:0;height:100svh;overflow:hidden}
+#more .live>.hold h2{position:absolute;inset:0;padding:0;display:grid;grid-template-columns:1fr min(24vw,54vh) 1fr;align-items:center}
+#more .live>.hold h2 span{grid-row:1;white-space:nowrap;will-change:transform}
+#more .live>.hold h2 span:first-child{grid-column:1;text-align:right;padding-right:2vw}
+#more .live>.hold h2 span:last-child{grid-column:3;padding-left:2vw}
+.room{position:absolute;inset:0;overflow:hidden;cursor:pointer;background:radial-gradient(70% 50% at 50% 96%,#8E0A1C,#33060D 46%,transparent 76%),radial-gradient(60% 60% at 50% 42%,#4A0610,#0A0506 78%)}
+.ring{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.ring i{position:absolute;left:0;top:0;background-repeat:no-repeat;backface-visibility:visible}
+.ring i::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 10px);height:46%;background:inherit;background-size:inherit;background-position-y:100%;transform:scaleY(-1);opacity:.3;-webkit-mask:linear-gradient(transparent 20%,#000);mask:linear-gradient(transparent 20%,#000)}
+.now{position:absolute;left:var(--side);right:var(--side);bottom:13vh;text-align:center;font:400 clamp(44px,6.6vw,104px)/1 var(--title);text-shadow:0 4px 40px #000;pointer-events:none}
+.frame{position:absolute;perspective:1300px;pointer-events:none;filter:drop-shadow(0 0 60px #FF163159)}
+.leaf{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:linear-gradient(#000 0 0) 0 0/0 0,linear-gradient(105deg,#2A1217,#12090B 55%,#1E0D11)}
+.leaf::before{content:"";position:absolute;inset:14px;border:2px solid #FF304966}
+.leaf::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dark,0)}
+.leaf.l{left:0;transform-origin:0 50%;box-shadow:inset -3px 0 var(--hot-text);clip-path:polygon(0 0,100% 0,100% 100%,32% 100%,0 calc(100% - 32px))}
+.leaf.r{right:0;transform-origin:100% 50%;box-shadow:inset 3px 0 var(--hot-text);clip-path:polygon(0 0,68% 0,100% 32px,100% 100%,0 100%)}
+.leaf b{position:absolute;top:0;bottom:0;width:200%;display:grid;place-items:center;font:400 min(34vh,20vw)/1 var(--title);color:var(--hot-text)}
+.leaf.l b{left:0}.leaf.r b{right:0}
+.tip{position:absolute;left:0;right:0;bottom:13vh;text-align:center;font:italic 700 22px/1 var(--act);color:var(--soft)}
 #more ul{margin-top:6vh;display:grid;gap:5vh}
 #more li{position:sticky;top:7vh;min-height:min(74vh,620px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(24px,3.4vw,52px);background:#170E11;clip-path:polygon(0 0,calc(100% - 46px) 0,100% 46px,100% 100%,46px 100%,0 calc(100% - 46px));transform-origin:50% 0}
 #more li::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:var(--under,0);pointer-events:none}
@@ -132,6 +165,13 @@ details h3{font-size:23px;margin-top:20px}
 #skills{position:relative;background:var(--bg);padding:12vh var(--side) 16vh}
 #skills>h2{font-size:clamp(64px,13vw,210px);line-height:.9;color:var(--hot)}
 #skills>p{margin-top:14px;color:var(--soft)}
+.pit{display:none}
+.js .pit{display:block;position:relative;height:min(62vh,560px);margin:-3vh 0 0;overflow:clip;overflow-clip-margin:0px;border-bottom:3px solid var(--hot);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pit.holding{cursor:grabbing}
+.pit span{position:absolute;left:0;top:0;display:grid;place-items:center;text-align:center;border-radius:50%;font-family:var(--text);font-weight:600;line-height:1.05;will-change:transform}
+.pit .red{color:#fff;background:radial-gradient(circle at 34% 24%,#FF8A98,#FF2A45 22%,#D01029 58%,#7A0615);box-shadow:inset 0 -6px 18px #4A000A99,inset 0 2px 3px #ffffff80}
+.pit .white{color:#120A0C;background:radial-gradient(circle at 34% 24%,#fff 26%,#E9DEE0 60%,#A8969A);box-shadow:inset 0 -6px 16px #6B4A5080}
+.pit .black{color:#fff;background:radial-gradient(circle at 34% 22%,#7E646A,#33232799 20%,transparent 46%),radial-gradient(circle,#24171A 55%,#0D0708);box-shadow:inset 0 0 0 1.5px #ffffff3d,inset 0 -8px 18px #000}
 .columns{margin-top:6vh;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 .columns>li{grid-column:span 2}
 .columns>li:nth-child(n+4){grid-column:span 3}
@@ -147,11 +187,20 @@ details h3{font-size:23px;margin-top:20px}
 .js .columns>li.away:nth-child(even){translate:0 120px}
 
 /* ---------- about, contact */
-#about>div{width:min(600px,100%)}
 #about h2{font-size:clamp(44px,5vw,78px)}
 #about p,#contact h2+p{margin-top:16px}
-ol{margin-top:26px;border-left:3px solid var(--hot);padding-left:20px;display:grid;gap:10px}
-ol b{font:400 21px/1 var(--title);margin-right:8px}
+#about p{font-size:clamp(19px,1.55vw,23px)}
+ol{display:grid;gap:34px}
+ol b{display:block;font:400 clamp(64px,8.4vw,132px)/1 var(--title);color:var(--hot-text)}
+ol h3{font-size:clamp(30px,3.2vw,48px);margin-top:10px}
+ol p{margin-top:10px;max-width:44ch;color:var(--soft)}
+@media (min-width:700px){.js .long>.pin{position:sticky;top:0;height:100svh}.js #about{height:185svh}}
+.live#journey{height:360svh}
+.live#journey>.pin{position:sticky;top:0;height:100svh}
+.live ol{grid-template-areas:"one";align-items:center}
+.live ol li{grid-area:one;opacity:0;visibility:hidden;translate:0 70px;transition:opacity .35s,translate .7s var(--out),visibility 0s .35s}
+.live ol li.past{translate:0 -70px}
+.live ol li.on{opacity:1;visibility:visible;translate:0 0;transition-delay:.12s,.12s,0s}
 #contact>div{width:min(600px,100%)}
 #contact h2{font-size:clamp(44px,4.8vw,72px)}
 form{margin-top:20px;display:grid;gap:14px}
@@ -177,8 +226,8 @@ form .go{margin-top:8px}
 .js .half i:last-child{position:absolute;inset:0;clip-path:inset(50% -100% -20% -100%)}
 .js .away .half i:first-child{transform:translateX(-46%) skewX(-24deg);opacity:0}
 .js .away .half i:last-child{transform:translateX(46%) skewX(-24deg);opacity:0}
-.js .scene:not(#top)>div>*:not(h2){transition:opacity .5s,translate .8s var(--out);transition-delay:calc(var(--d,0)*60ms)}
-.js .scene.away>div>*:not(h2){opacity:0;translate:0 34px}
+.js .scene:not(#top):not(#journey)>div>*:not(h2){transition:opacity .5s,translate .8s var(--out);transition-delay:calc(var(--d,0)*60ms)}
+.js .scene.away:not(#journey)>div>*:not(h2){opacity:0;translate:0 34px}
 .js #more li>div{transition:opacity .5s,translate .8s var(--out)}
 /* pictures: eight strips spin into place, then the real picture takes over */
 .shot{position:relative;perspective:1300px}
@@ -189,7 +238,12 @@ form .go{margin-top:8px}
 .away .shot i{transform:translate3d(60px,0,-380px) rotateY(-165deg);opacity:0}
 .js #more li.away>div{opacity:0;translate:-40px 0}
 
-/* ---------- the curtain */
+/* ---------- the curtain. While loading it is closed and counts */
+.loading #cut{visibility:visible;animation:giveup 0s 7s forwards}
+.loading #cut i{transform:skewX(-14deg)}
+.loading body{overflow:hidden}
+@keyframes giveup{to{visibility:hidden}}
+#cut em{position:absolute;right:5vw;bottom:3vh;font:400 min(34vw,60vh)/1 var(--title);color:#fff;font-variant-numeric:tabular-nums}
 #cut{position:fixed;inset:0;z-index:10;overflow:hidden;pointer-events:none;visibility:hidden}
 #cut i{position:absolute;top:-5%;height:110%;width:17%;background:var(--hot);transform:skewX(-14deg) scaleY(0)}
 #cut i:nth-child(even){background:#0B0708}
@@ -199,7 +253,7 @@ form .go{margin-top:8px}
 /* squarer windows: the name moves below the top, he stands under it */
 @media (min-width:700px) and (max-aspect-ratio:4/3){
   #name{padding-bottom:20vh}
-  #still{height:62vh}
+  #still{height:88vh;bottom:-14vh}
 }
 
 /* ---------- phones */
@@ -230,11 +284,24 @@ form .go{margin-top:8px}
   #more ul{gap:22px}
   #dock a{padding:0 10px;font-size:17px;min-height:44px}
   #more li .shot,#more li>img{order:-1}
-  #still{left:50%;height:62vh;bottom:18vh}
+  #still{left:50%;height:88vh;bottom:-4vh}
+  .long{padding:0}
+  .long>.pin{padding:46svh 20px 96px;justify-content:flex-end}
+  #about .pin{padding-top:42svh}
+  .live#journey>.pin{padding-top:50svh;justify-content:flex-start}
+  .live ol{align-items:start}
+  #dial{inset:25svh auto auto 50%;width:min(44svh,82vw);height:min(44svh,82vw)}
+  #more .live>.hold h2{grid-template-columns:1fr;grid-template-rows:25svh 44svh 1fr;font-size:29vw;text-align:center}
+  #more .live>.hold h2 span:first-child,#more .live>.hold h2 span:last-child{grid-column:1;padding:0;text-align:center}
+  #more .live>.hold h2 span:first-child{grid-row:1;align-self:end}#more .live>.hold h2 span:last-child{grid-row:3;align-self:start}
+  .leaf b{font-size:44vw}
+  .tip{display:none}
+  .now{bottom:22svh;font-size:13vw}
+  .js .pit{height:58svh;margin-top:20px}
   .columns,.columns>li:nth-child(n+4) ul{grid-template-columns:minmax(0,1fr)}
   .columns>li,.columns>li:nth-child(n+4){grid-column:auto}
   form{background:#070506D9;margin-inline:-20px;padding:16px 20px}
   #contact{padding-top:40svh}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media print{#light,#stage,#floor,#still,#cut,#dock{display:none}body{background:#fff;color:#000}.scene{min-height:0;padding:20px 0}#name{position:static;padding:0}}
+@media print{#light,#stage,#floor,#still,#cut,#dock,#dial,.pit{display:none}body{background:#fff;color:#000}.scene{min-height:0;padding:20px 0}#name{position:static;padding:0}}
