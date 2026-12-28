@@ -1,6 +1,6 @@
 import Lenis from "./vendor/lenis.js";
 import { puzzle } from "./puzzle.js";
-import { dial, door, pit, words } from "./scenes.js";
+import { dial, door, orbit, words } from "./scenes.js";
 
 // Page behaviour. Everything here is an extra: without it the page is still complete.
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -12,7 +12,8 @@ let hero3d = null; // filled in when the 3D picture has loaded
 $$("h1 i").forEach((e, i) => e.style.animationDelay = `${i * 35}ms`);
 
 // ---------- the 8 Puzzle card is the real thing
-$("#puzzle").replaceWith(puzzle(calm));
+puzzle($(".play"), calm);
+$$(".ring-box").forEach((box, i) => orbit(box, i % 2, calm));
 
 // ---------- arriving: headings close like two halves, numbers count up
 if (!calm) {
@@ -26,7 +27,7 @@ if (!calm) {
   }
   $$(".scene:not(#top) > div > *").forEach(e => e.style.setProperty("--d", [...e.parentNode.children].indexOf(e)));
   const count = n => {
-    const to = +n.dataset.n, unit = n.dataset.unit || "%", places = n.dataset.places || 1, t0 = performance.now();
+    const to = +n.dataset.n, unit = n.dataset.unit, places = n.dataset.places, t0 = performance.now();
     const tick = t => {
       const q = Math.min(1, Math.max(0, (t - t0) / 1100));
       n.textContent = (to * (1 - (1 - q) ** 4)).toFixed(places) + unit;
@@ -79,7 +80,7 @@ if (!calm) {
     });
     b.addEventListener("pointerleave", () => b.style.translate = "");
   }
-  for (const scene of [() => words($("#about")), () => dial($("#journey"), $("#dial")), () => door($(".door"), $$("#more > ul > li"), id => jump(id)), () => pit($(".pit"))]) {
+  for (const scene of [() => words($("#about")), () => dial($("#journey"), $("#dial")), () => door($(".door"), $$("#more > ul > li"), id => jump(id))]) {
     try { scene(); } catch (why) { console.warn("A scene was left out:", why); } // the page works without it
   }
   // pictures lean toward the pointer
@@ -163,7 +164,7 @@ addEventListener("popstate", () => jump(location.hash.slice(1) || "top", false))
 
 // ---------- contact: the message goes out through the visitor's own LinkedIn or email. Nothing is stored here
 const form = $("#write"), said = $("#sent");
-let address = "";
+const address = $("#address")?.textContent;
 form.hidden = false;
 form.addEventListener("submit", async e => {
   e.preventDefault();
@@ -175,19 +176,10 @@ form.addEventListener("submit", async e => {
     said.textContent = "Your email app should open with the message ready.";
     return;
   }
-  const page = "https://www.linkedin.com/in/rbalasudhan";
   try { await navigator.clipboard.writeText(letter); said.textContent = "Copied. Paste it into a LinkedIn message."; }
   catch { said.textContent = "Couldn't copy it. Select your message and copy it by hand."; }
-  open(page, "_blank", "noopener");
+  open($("#linkedin").href, "_blank", "noopener");
 });
-// The email buttons appear only when email.txt holds an address
-fetch("email.txt").then(r => r.ok ? r.text() : "").then(text => {
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text.trim())) return;
-  address = text.trim();
-  const link = $("#address"); link.textContent = address; link.href = `mailto:${address}`;
-  link.hidden = $("#mail").hidden = false;
-}).catch(() => {});
-
 // ---------- the time where I am
 const clock = () => $("#clock").textContent = `It's ${new Date().toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit" })} in Chennai now.`;
 clock(); setInterval(clock, 10000);
@@ -195,7 +187,7 @@ clock(); setInterval(clock, 10000);
 // ---------- loading: a real percentage, and never longer than four seconds
 const root = document.documentElement, big = $("#cut em");
 async function fetchAll() {
-  const files = [["vendor/three.module.min.js", 690], ["assets/film-home.bin", 1667]];
+  const files = [["vendor/three.module.min.js", 690], ["assets/film2/home.bin", 2025]];
   const total = files.reduce((n, f) => n + f[1], 0) * 1000; let got = 0;
   await Promise.all(files.map(async ([file]) => {
     const from = (await fetch(file)).body.getReader();

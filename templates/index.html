@@ -1,0 +1,193 @@
+{% macro buttons(p, first="Live demo") %}
+    <div class="go"><a href="{{ p.demo }}">{{ first }}</a><a href="{{ p.code }}">Code</a></div>
+{% endmacro %}
+{% macro shot(p) %}<img src="assets/shots/{{ p.shot }}" alt="{{ p.alt }}" width="1120" height="700" loading="lazy">{% endmacro %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ c.TITLE }}</title>
+<meta name="description" content="{{ c.SUMMARY }}">
+<meta name="theme-color" content="#070506">
+<link rel="canonical" href="{{ c.SITE }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Balasudhan R">
+<meta property="og:description" content="{{ c.SHARE }}">
+<meta property="og:url" content="{{ c.SITE }}">
+<meta property="og:image" content="{{ c.SITE }}assets/share-film.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="boot.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#echogesture">Skip to the work</a>
+
+<!-- Fixed layers, back to front: red light, name, year dial, passing words, moving portrait, floor shadow -->
+<div id="light" aria-hidden="true"></div>
+<div id="name"><h1><span class="sr">Balasudhan R</span><span class="letters" aria-hidden="true">{% for l in c.NAME %}<i{% if loop.index == c.GAP_AFTER %} class="gap"{% endif %}>{{ l }}</i>{% endfor %}</span></h1></div>
+<svg id="dial" viewBox="-300 -300 600 600" aria-hidden="true">
+  <path class="track" d="{{ dial.arc }}"/>
+  {% for x, y, u, v, year in dial.lines %}
+  <line x1="{{ x }}" y1="{{ y }}" x2="{{ u }}" y2="{{ v }}"{% if year %} class="year"{% endif %}/>
+  {% endfor %}
+  {% for year, x, y in dial.labels %}
+  <text x="{{ x }}" y="{{ y }}">{{ year }}</text>
+  {% endfor %}
+  <path class="done" d="{{ dial.arc }}" pathLength="1" stroke-dasharray="0 2"/>
+  <path class="hand" d="{{ dial.hand }}"/>
+</svg>
+<div id="rush" aria-hidden="true"><p></p></div>
+<img id="still" alt="Balasudhan R" width="312" height="655" hidden>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="floor" aria-hidden="true"></div>
+
+<header><a class="me" href="#top">Balasudhan R</a></header>
+<nav id="dock" aria-label="Main"><i aria-hidden="true"></i>{% for word, id in c.MENU %}<a href="#{{ id }}">{{ word }}</a>{% endfor %}</nav>
+
+<main>
+<section id="top" class="scene">
+  <dl class="proof">
+    {% for number, what in c.PROOF %}
+    <dt>{{ number }}</dt><dd>{{ what }}</dd>
+    {% endfor %}
+  </dl>
+  <div>
+    <p class="lead">{{ c.LEAD }}</p>
+    <p class="soft">{{ c.NOW }}</p>
+    <div class="go"><a href="#echogesture">See the work</a><a href="#contact">Contact</a></div>
+    <p class="hint" hidden>{{ c.HINT }}</p>
+  </div>
+</section>
+
+<section id="about" class="scene right long" data-word="About">
+  <div class="pin"><div>
+    <h2>{{ c.ABOUT }}</h2>
+    {% for text in c.ABOUT_TEXT %}
+    <p>{{ text }}</p>
+    {% endfor %}
+  </div></div>
+</section>
+
+<section id="journey" class="scene right long">
+  <div class="pin"><div>
+    <h2 class="sr">Journey</h2>
+    <ol>
+      {% for at, year, what, text in c.JOURNEY %}
+      <li data-at="{{ dial.turns[loop.index0] }}" data-part="{{ dial.parts[loop.index0] }}"><b>{{ year }}</b><h3>{{ what }}</h3><p>{{ text }}</p></li>
+      {% endfor %}
+    </ol>
+  </div></div>
+</section>
+
+{% for p in c.WORK %}
+<section id="{{ p.id }}" class="scene work{% if p.right %} right{% endif %}" data-word="{{ p.word }}">
+  <div>
+    <h2>{{ p.name }}</h2>
+    <p>{{ p.text }}</p>
+    <p class="num" data-n="{{ p.number }}" data-unit="{{ p.unit }}" data-places="1">{{ p.number }}{{ p.unit }}</p>
+    <p class="soft">{{ p.about }}</p>
+{{ buttons(p) }}
+    {% if p.slow %}
+    <p class="wake">Free hosting: the first visit can take a minute.</p>
+    {% endif %}
+    <details>
+      <summary>How it was built</summary>
+      {{ shot(p) }}
+      {% for title, text in p.story %}
+      <h3>{{ title }}</h3><p>{{ text }}</p>
+      {% endfor %}
+      <p class="tools">{{ p.tools }}</p>
+    </details>
+  </div>
+</section>
+
+{% endfor %}
+{% set a = c.AWARD %}
+<section id="wins" class="scene work right" data-word="Win">
+  <div>
+    <h2>{{ a.name }}</h2>
+    <p>{{ a.text }}</p>
+    <p class="num" data-n="{{ a.number }}" data-unit="{{ a.unit }}" data-places="0">{{ a.number }}{{ a.unit }}</p>
+    <p class="soft">{{ a.about }}</p>
+{{ buttons(a, "Play it") }}
+    <p class="also"><b>Also entered:</b> {{ a.also }}</p>
+  </div>
+</section>
+
+<section id="more" data-word="More">
+  <div class="door"><div class="hold">
+    <h2><span>More</span> <span>work</span></h2>
+  </div></div>
+  <ul>
+    {% for p in c.MORE %}
+    <li id="{{ p.id }}">
+      <div><h3>{{ p.name }}</h3><p>{{ p.text }}</p><p class="tools">{{ p.tools }}</p>
+      <p class="links"><a href="{{ p.demo }}">{{ "Play it" if p.play else "Live demo" }}<span class="sr">: {{ p.name }}</span></a><a href="{{ p.code }}">Code<span class="sr"> of {{ p.name }}</span></a></p>{% if p.slow %}<p class="wake">The first visit can take a minute.</p>{% endif %}</div>
+      {% if p.id == "8puzzlesolver" %}
+      <div class="play" data-start="{{ start }}">
+        {{ shot(p) }}
+      </div>
+      {% else %}
+      {{ shot(p) }}
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section id="skills" data-word="Skills">
+  <h2>Skills</h2>
+  <p>Touch a tool to see where I used it.</p>
+  {% for ring in rings %}
+  <div class="ring-box {{ ring.tone }}">
+    <h3>{{ ring.title }}</h3><p class="where" aria-hidden="true"></p>
+    <ul class="orbit">
+      {% for tool in ring.tools %}
+      <li><button type="button" data-where="{{ tool.where }}"><svg viewBox="0 0 24 24" fill="{{ tool.colour }}" aria-hidden="true"><path d="{{ tool.path }}"/></svg><span>{{ tool.name }}</span><span class="sr">: {{ tool.where }}</span></button></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+  <details class="all">
+    <summary>Everything as a list</summary>
+    <ul class="columns">
+      {% for group, skills in c.SKILLS %}
+      <li><h3>{{ group }}</h3><ul>
+        {% for skill, where in skills %}
+        <li><b>{{ skill }}</b>{{ where }}</li>
+        {% endfor %}
+      </ul></li>
+      {% endfor %}
+    </ul>
+  </details>
+</section>
+
+<section id="contact" class="scene" data-word="Talk">
+  <div>
+    <h2>{{ c.ASK }}</h2>
+    <p>{{ c.ASK_TEXT }} <span id="clock"></span></p>
+    <form id="write" hidden>
+      <fieldset><legend>What is it about?</legend>
+        {% for word, meaning in c.TOPICS %}
+        <label><input type="radio" name="topic" value="{{ meaning }}"{% if loop.first %} checked{% endif %}><span>{{ word }}</span></label>
+        {% endfor %}
+      </fieldset>
+      <label class="field"><span>Your name</span><input id="who" name="name" autocomplete="name" maxlength="80" required></label>
+      <label class="field"><span>Your message</span><textarea id="text" name="message" rows="3" maxlength="1500" required></textarea></label>
+      <div class="go">{% if email %}<button type="submit" value="mail">Send by email</button>{% endif %}<button type="submit" value="linkedin">Send on LinkedIn</button></div>
+      <p id="sent" aria-live="polite">Your message is copied, then LinkedIn opens. Paste it there.</p>
+    </form>
+    <p class="links"><a id="linkedin" href="{{ c.LINKEDIN }}">LinkedIn</a><a href="{{ c.GITHUB }}">GitHub</a>{% if email %}<a id="address" href="mailto:{{ email }}">{{ email }}</a>{% endif %}</p>
+    <p class="fine">My portraits were made with Google Gemini from my photo. Logos from <a href="https://simpleicons.org">Simple Icons</a>. Tamil Nadu outline from <a href="https://github.com/VictorCazanave/svg-maps">svg-maps</a>, CC BY 4.0.</p>
+  </div>
+</section>
+</main>
+
+<!-- The curtain for loading and for menu jumps -->
+<div id="cut" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b><em></em></div>
+</body>
+</html>

@@ -165,13 +165,29 @@ details h3{font-size:23px;margin-top:20px}
 #skills{position:relative;background:var(--bg);padding:12vh var(--side) 16vh}
 #skills>h2{font-size:clamp(64px,13vw,210px);line-height:.9;color:var(--hot)}
 #skills>p{margin-top:14px;color:var(--soft)}
-.pit{display:none}
-.js .pit{display:block;position:relative;height:min(62vh,560px);margin:-3vh 0 0;overflow:clip;overflow-clip-margin:0px;border-bottom:3px solid var(--hot);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.pit.holding{cursor:grabbing}
-.pit span{position:absolute;left:0;top:0;display:grid;place-items:center;text-align:center;border-radius:50%;font-family:var(--text);font-weight:600;line-height:1.05;will-change:transform}
-.pit .red{color:#fff;background:radial-gradient(circle at 34% 24%,#FF8A98,#FF2A45 22%,#D01029 58%,#7A0615);box-shadow:inset 0 -6px 18px #4A000A99,inset 0 2px 3px #ffffff80}
-.pit .white{color:#120A0C;background:radial-gradient(circle at 34% 24%,#fff 26%,#E9DEE0 60%,#A8969A);box-shadow:inset 0 -6px 16px #6B4A5080}
-.pit .black{color:#fff;background:radial-gradient(circle at 34% 22%,#7E646A,#33232799 20%,transparent 46%),radial-gradient(circle,#24171A 55%,#0D0708);box-shadow:inset 0 0 0 1.5px #ffffff3d,inset 0 -8px 18px #000}
+/* three rings of tools */
+.ring-box{--tone:#F2405C;position:relative;margin:5vh auto 0;max-width:1120px;text-align:center}
+.ring-box.gold{--tone:#F5AE4A}
+.ring-box.green{--tone:#3CC9A3}
+.ring-box h3{font-size:clamp(26px,2.5vw,38px);color:var(--tone)}
+.orbit{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:20px}
+.orbit button{position:relative;display:grid;place-items:center;width:76px;height:76px;padding:0;border:2px solid var(--tone);border-radius:50%;background:#141013;color:#fff;cursor:pointer;transition:box-shadow .25s,scale .35s var(--out)}
+.orbit svg{width:52%;height:52%}
+.orbit span:not(.sr){position:absolute;top:calc(100% + 8px);left:50%;translate:-50% 0;white-space:nowrap;font:600 18px/1.2 var(--text)}
+.ring-box.live{height:clamp(250px,33vh,320px);touch-action:pan-y}
+.live .orbit{position:absolute;inset:44px 5% 74px;margin:0;display:block;border:2px solid color-mix(in srgb,var(--tone) 34%,transparent);border-radius:50%;cursor:grab;user-select:none;-webkit-user-select:none}
+.live .orbit:active{cursor:grabbing}
+.live .orbit li{position:absolute;left:50%;top:50%;will-change:transform}
+.live .orbit span:not(.sr){opacity:var(--word,1)}
+.live .orbit .lit{z-index:20!important}
+.live .orbit .lit button{scale:1.16;box-shadow:0 0 34px color-mix(in srgb,var(--tone) 60%,transparent)}
+.live .orbit .lit span:not(.sr){opacity:1}
+.ring-box.live h3{position:absolute;left:0;right:0;top:calc(50% - 38px);pointer-events:none;transition:translate .4s var(--out),opacity .2s}
+.ring-box.asked h3{opacity:0}
+.where{position:absolute;left:0;right:0;top:calc(50% - 34px);font:600 24px/1.25 var(--text);color:#fff;pointer-events:none}
+.all{margin-top:6vh}
+.all[open]{background:none;margin-inline:0;padding:0}
+.all .columns{margin-top:3vh}
 .columns{margin-top:6vh;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 .columns>li{grid-column:span 2}
 .columns>li:nth-child(n+4){grid-column:span 3}
@@ -297,11 +313,18 @@ form .go{margin-top:8px}
   .leaf b{font-size:44vw}
   .tip{display:none}
   .now{bottom:22svh;font-size:13vw}
-  .js .pit{height:58svh;margin-top:20px}
+  .ring-box.live{height:300px;margin-top:3vh}
+  .live .orbit{inset:46px 12% 78px}
+  .orbit button{width:58px;height:58px}
+  .orbit span:not(.sr){font-size:16px}
+  .ring-box h3{font-size:23px}
+  .ring-box.live h3{left:27%;right:27%;top:calc(50% - 46px)}
+  .where{top:calc(50% - 36px)}
+  .where{font-size:16px;padding:0 26%;line-height:1.25}
   .columns,.columns>li:nth-child(n+4) ul{grid-template-columns:minmax(0,1fr)}
   .columns>li,.columns>li:nth-child(n+4){grid-column:auto}
   form{background:#070506D9;margin-inline:-20px;padding:16px 20px}
   #contact{padding-top:40svh}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media print{#light,#stage,#floor,#still,#cut,#dock,#dial,.pit{display:none}body{background:#fff;color:#000}.scene{min-height:0;padding:20px 0}#name{position:static;padding:0}}
+@media print{#light,#stage,#floor,#still,#cut,#dock,#dial{display:none}body{background:#fff;color:#000}.scene{min-height:0;padding:20px 0}#name{position:static;padding:0}}

@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "flask",
+  "installCommand": null,
+  "buildCommand": null,
+  "outputDirectory": null,
+  "regions": ["bom1"],
   "headers": [
     {
       "source": "/(.*)",

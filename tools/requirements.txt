@@ -1,0 +1,7 @@
+# Only for tools/film.py. The website does not need these.
+mediapipe==0.10.21
+numpy<2
+onnxruntime
+opencv-python-headless
+Pillow
+scipy

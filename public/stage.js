@@ -11,19 +11,19 @@ const step01 = (a, b, x) => ease(clamp((x - a) / (b - a)));
 
 const HOT = "#FF1631", HEAD = [0, .575, 0], EYES = .75, FOV = 28;
 // One entry for each section: camera turn, picture height (m), its middle (m), place across the screen (-1..1).
-// film: first and last frame, moved by the scroll. fly: he breaks up on the way to the next section.
+// film: first and last frame, moved by the scroll. still: a picture instead. fly: he breaks up on the way to the next section.
 // phone: height and place on small screens.
 const SCENES = [
-  { id: "top", view: [0, 1.3, .65, -.17], film: [130, 172], fly: true },
+  { id: "top", view: [0, 1.72, .59, -.17], film: [130, 172], fly: true },
   { id: "about", view: [0, 1.25, .72, -.66], film: [104, 142], phone: [1.6, -.5] },
   { id: "journey", view: [0, 1.25, .72, -.6], far: [0, 2.75, -.3, -.5], film: [142, 238], fly: true, phone: [1.4, 0] },
-  { id: "echogesture", view: [0, 1.22, .63, .56], film: [157, 176], fly: true },
-  { id: "wafersense", view: [0, 1.25, .7, -.64], film: [108, 136], fly: true, phone: [1.6, -.5] },
-  { id: "climatepred", view: [0, 1.22, .63, .58], film: [148, 166], fly: true },
+  { id: "echogesture", view: [0, 1.6, .56, .56], film: [157, 176], fly: true },
+  { id: "wafersense", view: [0, 1.25, .68, -.62], still: "laptop", fly: true, phone: [1.6, -.5] },
+  { id: "climatepred", view: [0, .98, .75, .52], still: "side", fly: true },
   { id: "wins", view: [0, 2.55, -.18, -.56], film: [190, 238], phone: [1.5, 0] },
   { id: "more", view: [0, 1.5, .6, 0] },
   { id: "skills", view: [0, 1.5, .6, 0] },
-  { id: "contact", view: [0, .42, .66, .5], film: [14, 52], phone: [.8, 0] }
+  { id: "contact", view: [0, .5, .68, .46], still: "front", phone: [1.02, 0] }
 ];
 const LAST = SCENES.length - 1, WINS = 6;
 
@@ -128,11 +128,11 @@ function makeDots(N, land) {
 function portrait() {
   const reel = film(EYES), g = new T.PlaneGeometry(2.4, 2.6);
   g.translate(0, EYES - .95, 0);
-  const u = { ...reel.u, t: U.t, uMe: U.me, hot: U.hot, glitch: U.glitch, on: { value: 1 }, sweep: { value: new T.Vector2(1, 1) } };
+  const u = { ...reel.u, t: U.t, uMe: U.me, hot: U.hot, glitch: U.glitch, on: { value: 1 }, gain: { value: 1 }, sweep: { value: new T.Vector2(1, 1) } };
   const m = new T.Mesh(g, new T.ShaderMaterial({
     uniforms: u, transparent: true, premultipliedAlpha: true, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor,
     vertexShader: "varying vec2 w;void main(){w=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
-    fragmentShader: `varying vec2 w;uniform float t,glitch,on,uMe;uniform vec2 sweep;uniform vec3 hot;${reel.glsl}${NOISE}
+    fragmentShader: `varying vec2 w;uniform float t,glitch,on,uMe,gain;uniform vec2 sweep;uniform vec3 hot;${reel.glsl}${NOISE}
       void main(){
         // he forms out of small points of light: every point grows in its own time until they close into the picture
         float form=1.;
@@ -142,8 +142,8 @@ function portrait() {
         vec4 c=me(p,true);if(c.a<.02)discard;
         // how much empty space lies to each side: that is where the red lamps reach him
         float near=.005,wide=.015,L=2.-me(p-vec2(near,-.003),false).a-me(p-vec2(wide,-.008),false).a,R=2.-me(p+vec2(near,.003),false).a-me(p+vec2(wide,.008),false).a;
-        c.rgb=min(c.rgb*1.12,vec3(c.a))*on;
-        c.rgb+=c.a*hot*(L*sweep.x+R*sweep.y)*on*(.17+c.rgb*.3);
+        c.rgb=min(c.rgb*gain,vec3(c.a))*on; // the film is darker than the pictures
+        c.rgb+=c.a*hot*(L*sweep.x+R*sweep.y)*on*(.15+c.rgb*.2);
         float lit=dot(c.rgb,vec3(.3,.6,.1));c.rgb=mix(c.a*(hot*(.35+lit*2.4)+lit*lit*.8),c.rgb,form*form);
         gl_FragColor=c;
       }`
@@ -210,10 +210,10 @@ export async function start(canvas, { calm }) {
   let cap = 2;
   const sharp = () => Math.min(Math.max(devicePixelRatio, phone ? 1 : 1.25), cap, Math.sqrt(3.4e6 / (innerWidth * innerHeight)));
   const me = portrait(), reel = me.reel;
-  const [land] = await Promise.all([outline(), reel.load("film-home")]);
+  const [land] = await Promise.all([outline(), reel.load("home")]);
   await reel.decode(130);
-  const starts = [104, 157, 108, 148, 190, 14];
-  const later = reel.load("film-work").then(() => reel.load("film-close")).then(() => reel.pin(starts)).catch(() => {}); // the rest comes while the first screen is being looked at
+  const starts = [104, 157, 190];
+  const later = reel.load("work").then(() => Promise.all(SCENES.filter(s => s.still).map(s => reel.picture(s.still)))).then(() => reel.pin(starts)).catch(() => {}); // the rest comes while the first screen is being looked at
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(FOV, 1, .03, 40);
   const dots = makeDots(phone ? 9000 : 18000, land);
   scene.add(me.m, dots.points, smoke(phone ? 2 : 4));
@@ -258,6 +258,7 @@ export async function start(canvas, { calm }) {
 
   // Which frame of the film belongs to this place on the page
   const pick = (n, stay) => {
+    if (SCENES[n].still) return SCENES[n].still;
     const [a, b] = SCENES[n].film, y = scrollY, top = sections[n].offsetTop, sway = 1.6 * Math.sin((played - 1.85) * 1.1);
     if (n === 0) { // the laptop breaks up and he turns to you; later he looks where the pointer goes
       if (calm) return b;
@@ -266,7 +267,6 @@ export async function start(canvas, { calm }) {
     }
     if (n === 1) return mix(a, b, clamp((y - top + H * .25) / (sections[2].offsetTop - top + H * .25)));
     if (n === 2) return mix(a, W < 700 ? 178 : b, stay);
-    if (n === LAST) return calm ? b : Math.min(b, a + Math.max(0, played - .35) * 20);
     return mix(a, W < 700 ? Math.min(b, 206) : b, clamp((y - top + H * .55) / (H * 1.05)));
   };
 
@@ -304,26 +304,29 @@ export async function start(canvas, { calm }) {
     let want = SCENES[i].fly ? (calm ? 1 : raw < .5 ? 1 - step01(.06, .4, raw) : step01(.6, .94, raw)) : i === LAST - 1 ? step01(.45, .97, raw) : 1;
     if (born > .35) shown = Math.min(1, shown + d / 1.25);
     if (want > .1 || calm) played += d;
-    const goal = pick(n, stay), missing = !reel.has(Math.round(goal));
+    const goal = pick(n, stay), missing = !reel.has(typeof goal === "string" ? goal : Math.round(goal));
     // slow connection: a picture that is already here stands in, and he changes over when the right frames arrive
     if (missing !== standIn) { swap -= d * 2.5; if (swap <= 0 || want < .05 || calm) { swap = Math.min(swap, want < .05 || calm ? 1 : 0); standIn = missing; frame_ = NaN; } } else swap = Math.min(1, swap + d * 2.5);
     const to = standIn ? 172 : goal;
-    frame_ = calm || Number.isNaN(frame_) || (n === 0 && played < 1.85) || n === LAST ? to : frame_ + (to - frame_) * (1 - Math.exp(-d * (n ? 9 : 5)));
-    const there = reel.show(frame_);
+    frame_ = calm || typeof to === "string" || typeof frame_ === "string" || Number.isNaN(frame_) || (n === 0 && played < 1.85) ? to : frame_ + (to - frame_) * (1 - Math.exp(-d * (n ? 9 : 5)));
+    const there = reel.show(frame_); me.u.gain.value = typeof frame_ === "string" ? 1 : 1.22;
     U.me.value = calm ? +(want > .5) : Math.min(want, 1 - dive * .9) * ease(shown) * ease(clamp(swap));
     me.m.visible = there && U.me.value > .001;
 
     // camera
     const far = SCENES[2].far, seat = v => v === 2 ? SCENES[2].view.map((e, j) => mix(e, far[j], ease(stay))) : SCENES[v].view, from = seat(i), next = seat(i + 1);
     let [az, h, y, x] = from.map((v, j) => mix(v, next[j], f));
+    // on Home the film pulls back as he turns; the camera does the same, so he is never enlarged more than the film allows
+    if (!small && i === 0) { const near = 1 - step01(134, 170, standIn ? 172 : frame_); h = mix(h, 1.32, near * (1 - f)); y = mix(y, .66, near * (1 - f)); }
     if (!small && W / H < 1.5) { const grow = h * (1.5 / (W / H) - 1); h += grow; y += grow / 2; } // squarer window: step back so the name stays readable
     if (small) { const a = SCENES[i].phone || [1.3, 0], b = SCENES[i + 1].phone || [1.3, 0]; h = mix(a[0], b[0], f); x = mix(a[1], b[1], f); }
-    else if (p > LAST - 1) y = mix(y, .872 - h / 2, clamp(p - LAST + 1)); // the close-up: his hair meets the top of the screen
+    else if (p > LAST - 1) y = mix(y, .935 - h / 2, clamp(p - LAST + 1)); // the close-up: his hair stays just below the top of the screen
     h *= Math.pow(.5, dive); y = mix(y, mix(y, EYES, .6), dive); x *= 1 - dive;
     light.style.setProperty("--x", `${(50 + x * 36).toFixed(1)}%`);
     floor.style.opacity = small ? 1 : (1 - .75 * step01(1.6, 2.6, h)).toFixed(2);
     const D = h / 2 / Math.tan(FOV * Math.PI / 360), el = .02 + sy * .03 * (1 - dive);
-    me.m.rotation.y = az + sx * .1; az += sx * .07;
+    me.m.rotation.y = az + sx * .1; me.m.scale.setScalar(typeof frame_ === "string" && !calm ? 1.012 + .012 * Math.sin(time * .45) : 1); // a still picture breathes a little
+    az += sx * .07;
     cam.position.set(Math.sin(az) * D * Math.cos(el), y + D * Math.sin(el), Math.cos(az) * D * Math.cos(el));
     cam.lookAt(0, y, 0); cam.aspect = W / H;
     const up = small ? (.5 - mix(.34, .15, ease(clamp(p))) - (EYES - y) / h) * (1 - dive) : 0;
@@ -370,7 +373,7 @@ export async function start(canvas, { calm }) {
     hidden: covered,
     dive: v => { diveTo = v; if (v) jolt = 1; },
     arrive: () => { p = where(); scene_ = Math.round(p); dive = 1; jolt = 1; shown = 0; act = -1; frame_ = NaN; passed = half(p); shock(.5, .55, 1.3); },
-    at: () => frame_, me: () => U.me.value, later, skip: () => { born = 1; shown = 1; played = 3; },
+    at: () => String(typeof frame_ === "number" ? Math.round(frame_) : frame_), me: () => U.me.value, later, skip: () => { born = 1; shown = 1; played = 3; },
     frame, hold: false, finish: () => gl.getContext().finish()
   };
   window.portrait3d = api;
